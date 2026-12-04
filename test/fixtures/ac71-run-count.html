@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC71: a state that adds or removes a run of text</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      /* Already too pale at rest, and no worse in the state. */
+      .dim {
+        color: #aaaaaa;
+      }
+      .arrow {
+        display: none;
+      }
+      .b:hover .arrow {
+        display: inline;
+      }
+      #reveals:hover .t {
+        color: #999999;
+      }
+      /* The same over a gradient, so it is read from pixels. */
+      #reveals-over {
+        background: linear-gradient(#ffffff, #fafafa);
+      }
+      #reveals-over:hover .t {
+        color: #999999;
+      }
+      #arrow-short:hover .arrow {
+        color: #999999;
+      }
+      #scripted .dim {
+        color: #aaaaaa;
+      }
+      #scripted:hover .t {
+        color: #999999;
+      }
+      #arrow-fails:hover .arrow {
+        color: #cccccc;
+      }
+      #hides:hover .dim {
+        display: none;
+      }
+      #hides:hover .t {
+        color: #999999;
+      }
+    </style>
+  </head>
+  <body>
+    <p>
+      <a class="b" id="reveals" href="#x"
+        ><span class="dim">New</span> <span class="t">Label that fades</span
+        ><span class="arrow"> &rarr;</span></a
+      >
+    </p>
+    <p>
+      <a class="b" id="reveals-over" href="#x"
+        ><span class="dim">New</span> <span class="t">Label that fades</span
+        ><span class="arrow"> &rarr;</span></a
+      >
+    </p>
+    <p>
+      <a class="b" id="reveals-ok" href="#x"
+        ><span class="dim">New</span> <span class="t">Label that stays</span
+        ><span class="arrow"> &rarr;</span></a
+      >
+    </p>
+    <p>
+      <a class="b" id="arrow-fails" href="#x"
+        ><span class="t">A pale arrow appears</span><span class="arrow"> &rarr;</span></a
+      >
+    </p>
+    <p>
+      <a class="b" id="hides" href="#x"
+        ><span class="dim">New</span> <span class="t">Label that fades as a run goes</span></a
+      >
+    </p>
+    <p>
+      <a class="b" id="arrow-short" href="#x"
+        ><span class="dim">New</span> <span class="t">A short arrow appears</span
+        ><span class="arrow"> &rarr;</span></a
+      >
+    </p>
+    <p>
+      <a class="b" id="scripted" href="#x"
+        ><span class="t">Buy now</span> <span class="dim">10 each</span></a
+      >
+    </p>
+    <script>
+      // An element put in by a script on hover moves every run along by one.
+      const scripted = document.getElementById('scripted')
+      scripted.addEventListener('mouseenter', () => {
+        const star = document.createElement('i')
+        star.textContent = '* '
+        scripted.prepend(star)
+      })
+      scripted.addEventListener('mouseleave', () => {
+        scripted.querySelector('i')?.remove()
+      })
+    </script>
+  </body>
+</html>

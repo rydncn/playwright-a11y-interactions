@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC53: focus on a control an ancestor clips away</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      .panel {
+        max-height: 0;
+        overflow: hidden;
+      }
+      .column {
+        width: 150px;
+        margin: 8px;
+      }
+      .scroller {
+        height: 80px;
+        overflow: auto;
+        margin: 8px;
+        border: 1px solid #1a1a2e;
+      }
+      a:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      .cut {
+        clip-path: inset(0 0 100% 0);
+      }
+    </style>
+  </head>
+  <body>
+    <button class="b" id="toggle" type="button">Toggle</button>
+    <div class="panel"><a class="b" id="in" href="#x">Inside a collapsed panel</a></div>
+    <p class="column">
+      Some words first so the <a id="wraps" href="#x">link that wraps over two lines</a> starts
+      late.
+    </p>
+    <div class="scroller">
+      <p>One</p>
+      <p>Two</p>
+      <p>Three</p>
+      <p><a id="scrolled" href="#x">Far down a scrolling box</a></p>
+    </div>
+    <div class="cut"><a class="b" id="cut" href="#x">Inside a panel clipped with clip-path</a></div>
+  </body>
+</html>

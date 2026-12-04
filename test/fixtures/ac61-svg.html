@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC61: links inside an inline SVG</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      svg a:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      #keeps:hover text {
+        text-decoration: underline;
+      }
+      #fades:hover text {
+        fill: #bbbbbb;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="240" height="40">
+      <a id="keeps" href="#x"><text x="4" y="24" fill="#1a1a2e">SVG link that keeps</text></a>
+    </svg>
+    <svg width="240" height="40">
+      <a id="fades" href="#x"><text x="4" y="24" fill="#1a1a2e">SVG link that fades</text></a>
+    </svg>
+  </body>
+</html>

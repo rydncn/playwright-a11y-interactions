@@ -1,0 +1,64 @@
+{
+  "name": "playwright-a11y-interactions",
+  "version": "0.1.0",
+  "description": "Hovers, tabs to and presses every control in a Playwright test, in each theme, and fails when a state breaks WCAG contrast, focus visibility or focus-not-obscured.",
+  "license": "MIT",
+  "author": "Ryan Duncan",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rydncn/playwright-a11y-interactions.git"
+  },
+  "homepage": "https://github.com/rydncn/playwright-a11y-interactions#readme",
+  "bugs": "https://github.com/rydncn/playwright-a11y-interactions/issues",
+  "keywords": [
+    "playwright",
+    "accessibility",
+    "a11y",
+    "wcag",
+    "contrast",
+    "focus",
+    "hover"
+  ],
+  "type": "module",
+  "engines": {
+    "node": ">=20.19"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "prepare": "git config core.hooksPath .claude/hooks || true",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "test:ci": "vitest run --reporter=default --reporter=junit --outputFile.junit=reports/junit.xml",
+    "test:changed": "vitest run --changed",
+    "test:e2e": "playwright test",
+    "test:package": "node scripts/check-package.mjs",
+    "check:rules": "node scripts/check-rules.cjs scripts/rules.json .",
+    "check:private": "node scripts/check-private-words.mjs",
+    "scan:secrets": "gitleaks git --redact --verbose --log-opts=HEAD"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.63.0",
+    "@types/node": "22.19.1",
+    "eslint": "10.15.0",
+    "prettier": "3.9.10",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.73.0",
+    "vitest": "5.0.4"
+  },
+  "peerDependencies": {
+    "@playwright/test": ">=1.40.0"
+  }
+}

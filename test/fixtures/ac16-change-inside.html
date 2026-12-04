@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC16: a change inside the control</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: transparent;
+        border: 2px solid #1a1a2e;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .button:hover {
+        text-decoration: underline;
+      }
+      .button:focus {
+        outline: none;
+      }
+      .button:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      .card-link {
+        display: block;
+        padding: 16px;
+        color: #1a1a2e;
+        text-decoration: none;
+        border: 2px solid #1a1a2e;
+      }
+      .card-link:hover {
+        text-decoration: none;
+      }
+      .card-link .title {
+        text-decoration: none;
+      }
+      .card-link:hover .title {
+        text-decoration: underline;
+      }
+      .card-link:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="card-link" id="inner" href="#a"><span class="title">A card</span> with more words</a>
+  </body>
+</html>

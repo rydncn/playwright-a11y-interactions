@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC6: a semi-transparent card</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: transparent;
+        border: 2px solid #1a1a2e;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .button:hover {
+        text-decoration: underline;
+      }
+      .button:focus {
+        outline: none;
+      }
+      .button:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      .section {
+        background: #0f1424;
+        padding: 24px;
+      }
+      .card {
+        background: rgba(255, 255, 255, 0.15);
+        padding: 16px;
+      }
+      .card .button {
+        color: #e8e9f0;
+        border-color: #e8e9f0;
+      }
+      .card .button:hover {
+        color: #6b7290;
+      }
+      .card .button:focus-visible {
+        outline-color: #e8e9f0;
+      }
+      .picture {
+        background: linear-gradient(90deg, #0f1424, #ffc72c);
+        padding: 16px;
+        margin-top: 16px;
+      }
+      /* Light on the dark end at rest; hover turns it as dark as what it is on. */
+      .picture .button {
+        color: #e8e9f0;
+        border-color: #e8e9f0;
+      }
+      .picture .button:hover {
+        color: #0f1424;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="section">
+      <div class="card">
+        <button class="button" id="on-card" type="button">On the card, 2.50:1 on hover</button>
+      </div>
+    </div>
+    <div class="picture">
+      <button class="button" id="on-gradient" type="button">On a gradient</button>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC13: good states</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: transparent;
+        border: 2px solid #1a1a2e;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .button:hover {
+        text-decoration: underline;
+      }
+      .button:focus {
+        outline: none;
+      }
+      .button:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #0f1424;
+          color: #e8e9f0;
+        }
+        .button {
+          color: #e8e9f0;
+          border-color: #e8e9f0;
+        }
+        .button:focus-visible {
+          outline-color: #e8e9f0;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="button" href="#a">A link</a>
+    <button class="button" type="button">A button</button>
+    <input class="button" type="text" aria-label="A text field" />
+    <details>
+      <summary class="button">A summary</summary>
+      <p>Inside</p>
+    </details>
+  </body>
+</html>

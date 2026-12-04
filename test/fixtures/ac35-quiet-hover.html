@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC35: controls that need no hover style</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      input,
+      select,
+      a,
+      button {
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+      }
+      input[type='text'],
+      select {
+        padding: 6px;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+      }
+      #name:focus,
+      select:focus {
+        outline: 3px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      #bare:focus {
+        outline: none;
+      }
+      a,
+      button {
+        text-decoration: none;
+        background: transparent;
+        border: 0;
+      }
+      a:focus-visible,
+      button:focus-visible {
+        outline: 3px solid #1a1a2e;
+      }
+    </style>
+  </head>
+  <body>
+    <input id="name" type="text" aria-label="Name" value="Text" />
+    <input id="bare" type="text" aria-label="A field with no focus style" value="Text" />
+    <input id="tick" type="checkbox" aria-label="Tick" />
+    <select id="pick" aria-label="Pick">
+      <option>One</option>
+    </select>
+    <a id="current" href="#" aria-current="page">The current page</a>
+    <a id="other" href="#">Another page</a>
+    <button id="still" type="button">A button with no hover style</button>
+  </body>
+</html>

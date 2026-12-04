@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC17: a skip link</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: transparent;
+        border: 2px solid #1a1a2e;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .button:hover {
+        text-decoration: underline;
+      }
+      .button:focus {
+        outline: none;
+      }
+      .button:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      .skip {
+        position: absolute;
+        left: -9999px;
+        top: 0;
+        padding: 8px;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .skip:focus {
+        left: 8px;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" id="skip" href="#main">Skip to main content</a>
+    <main id="main">
+      <button class="button" id="after" type="button">A button</button>
+    </main>
+  </body>
+</html>

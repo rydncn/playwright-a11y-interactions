@@ -1,0 +1,9 @@
+[
+  {
+    "id": "no-console",
+    "message": "The library never writes to the console: everything it finds goes in the report. See CLAUDE.md § Rules.",
+    "dirs": ["src"],
+    "extensions": [".ts"],
+    "pattern": "\\bconsole\\."
+  }
+]

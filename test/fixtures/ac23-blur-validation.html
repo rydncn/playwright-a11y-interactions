@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC23: validation on blur</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: transparent;
+        border: 2px solid #1a1a2e;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .button:hover {
+        text-decoration: underline;
+      }
+      .button:focus {
+        outline: none;
+      }
+      .button:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      .field {
+        display: block;
+        margin: 8px;
+        padding: 8px;
+        font: inherit;
+        border: 2px solid #595959;
+      }
+      .field:hover {
+        border-color: #1a1a2e;
+      }
+      .field:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      .field[aria-invalid='true'] {
+        border-color: #b00020;
+      }
+    </style>
+  </head>
+  <body>
+    <label>Name <input class="field" id="name" required /></label>
+    <script>
+      // Marks the field invalid when it loses focus empty, as many forms do.
+      document.getElementById('name').addEventListener('blur', (e) => {
+        e.target.setAttribute('aria-invalid', String(!e.target.value))
+      })
+    </script>
+  </body>
+</html>

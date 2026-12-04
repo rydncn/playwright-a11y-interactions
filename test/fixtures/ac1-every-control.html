@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC1: every control</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: transparent;
+        border: 2px solid #1a1a2e;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .button:hover {
+        text-decoration: underline;
+      }
+      .button:focus {
+        outline: none;
+      }
+      .button:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="button" href="#a">A link</a>
+    <button class="button" type="button">A button</button>
+    <input class="button" type="text" aria-label="A text field" />
+    <select class="button" aria-label="A select">
+      <option>One</option>
+    </select>
+    <details>
+      <summary class="button">A summary</summary>
+      <p>Inside</p>
+    </details>
+    <div class="button" tabindex="0">A focusable div</div>
+    <div class="button" role="button">A div with a button role</div>
+    <a class="button">A link with no href</a>
+    <button class="button hidden" type="button">A hidden button</button>
+  </body>
+</html>

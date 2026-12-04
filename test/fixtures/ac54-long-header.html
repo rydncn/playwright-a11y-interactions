@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC54: many links outside include come first</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <a class="b" href="#n0">Nav 0</a> <a class="b" href="#n1">Nav 1</a>
+      <a class="b" href="#n2">Nav 2</a> <a class="b" href="#n3">Nav 3</a>
+      <a class="b" href="#n4">Nav 4</a> <a class="b" href="#n5">Nav 5</a>
+      <a class="b" href="#n6">Nav 6</a> <a class="b" href="#n7">Nav 7</a>
+      <a class="b" href="#n8">Nav 8</a> <a class="b" href="#n9">Nav 9</a>
+      <a class="b" href="#n10">Nav 10</a> <a class="b" href="#n11">Nav 11</a>
+      <a class="b" href="#n12">Nav 12</a> <a class="b" href="#n13">Nav 13</a>
+    </nav>
+    <main>
+      <button class="b" id="m1" type="button">One</button
+      ><button class="b" id="m2" type="button">Two</button>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC44: forced colours</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      a {
+        display: inline-block;
+        text-decoration: none;
+        margin: 12px;
+        padding: 10px 16px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+      }
+      a:hover {
+        text-decoration: underline;
+      }
+      a:focus {
+        outline: none;
+      }
+      #tint:hover {
+        color: #1d4ed8;
+        text-decoration: none;
+      }
+      #tint:focus-visible {
+        outline: 3px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      #shadow:focus-visible {
+        box-shadow: 0 0 0 3px #1a1a2e;
+      }
+      #outline:focus-visible {
+        outline: 3px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      #both:focus-visible {
+        outline: 3px solid transparent;
+        box-shadow: 0 0 0 3px #1a1a2e;
+      }
+    </style>
+  </head>
+  <body>
+    <a id="shadow" href="#">A ring made of shadow alone</a>
+    <a id="outline" href="#">An outline</a>
+    <a id="both" href="#">A shadow with a transparent outline</a>
+    <a id="tint" href="#">A hover that only changes colour</a>
+  </body>
+</html>

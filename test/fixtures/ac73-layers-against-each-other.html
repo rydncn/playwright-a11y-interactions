@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC73: two focus layers that stand out only from each other</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #a0a0a0;
+        color: #000000;
+      }
+      button {
+        margin: 16px;
+        padding: 8px 16px;
+        font: inherit;
+        color: #000000;
+        background: #a0a0a0;
+        border: 0;
+      }
+      button:focus {
+        outline: none;
+      }
+      #paired:focus-visible {
+        outline: 2px solid #555555;
+        outline-offset: 0;
+        box-shadow: 0 0 0 4px #ffffff;
+      }
+      #alone:focus-visible {
+        outline: 2px solid #555555;
+        outline-offset: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="paired">Paired</button>
+    <button id="alone">Alone</button>
+  </body>
+</html>

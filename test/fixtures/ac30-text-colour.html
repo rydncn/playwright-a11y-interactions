@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC30: the colour of the text that shows</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .band {
+        padding: 16px;
+        background: #202020;
+      }
+      .band a {
+        display: inline-block;
+        margin: 8px;
+        color: #0a0a0a;
+        text-decoration: none;
+      }
+      .band a span {
+        color: #ffffff;
+      }
+      .band a:hover span {
+        text-decoration: underline;
+      }
+      .band a.dim:hover span {
+        color: #4a4a4a;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="band">
+      <a id="bright" href="#"><span>Bright words</span></a>
+      <a class="dim" id="dim" href="#"><span>Dim words</span></a>
+    </div>
+  </body>
+</html>

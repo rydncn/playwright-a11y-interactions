@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC3: a button inserted on hover</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: transparent;
+        border: 2px solid #1a1a2e;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .button:hover {
+        text-decoration: underline;
+      }
+      .button:focus {
+        outline: none;
+      }
+      .button:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="list">
+      <button class="button" id="first" type="button">First</button>
+      <button class="button" type="button">Second</button>
+    </div>
+    <script>
+      // Hovering the first button inserts a new one above it, as a script-injected
+      // filter form did: a gate that re-reads controls by position compares two buttons.
+      document.getElementById('first').addEventListener(
+        'mouseenter',
+        () => {
+          if (document.getElementById('injected')) return
+          const b = document.createElement('button')
+          b.id = 'injected'
+          b.type = 'button'
+          b.className = 'button'
+          b.textContent = 'Injected'
+          b.style.background = '#e8e9f0'
+          document.getElementById('list').prepend(b)
+        },
+        { once: true },
+      )
+    </script>
+  </body>
+</html>

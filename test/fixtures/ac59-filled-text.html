@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC59: text not painted in its colour</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      #gradient {
+        background: linear-gradient(90deg, #1a1a2e, #5a2a8e);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        font-size: 20px;
+        font-weight: 700;
+      }
+      #filled {
+        color: #1a1a2e;
+      }
+      #filled:hover {
+        -webkit-text-fill-color: #999999;
+      }
+    </style>
+  </head>
+  <body>
+    <p><a id="gradient" href="#x">Gradient clipped text</a></p>
+    <p><a id="filled" href="#x">Fill colour that fades</a></p>
+  </body>
+</html>

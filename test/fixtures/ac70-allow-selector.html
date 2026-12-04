@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC70: an allowance is a CSS selector</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .tag:hover {
+        color: #cccccc;
+      }
+      a:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <p><a class="tag big" href="#x">Tag</a></p>
+    <nav><a class="tag" id="in-nav" href="#x">Tag in the nav</a></nav>
+  </body>
+</html>

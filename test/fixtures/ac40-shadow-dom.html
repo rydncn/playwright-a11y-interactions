@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC40: controls inside web components</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      a {
+        color: #e8e9f0;
+      }
+      a:hover,
+      a:focus-visible {
+        color: #2a2a3e;
+        text-decoration-thickness: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <fancy-card><a id="slotted" href="#">A link slotted into a dark card</a></fancy-card>
+    <script>
+      customElements.define(
+        'fancy-card',
+        class extends HTMLElement {
+          constructor() {
+            super()
+            this.attachShadow({ mode: 'open' }).innerHTML = `
+              <style>
+                .card { padding: 16px; background: #14161a; }
+                button {
+                  margin: 8px; padding: 10px 16px; font: inherit;
+                  color: #1a1a2e; background: #ffffff; border: 2px solid #ffffff; cursor: pointer;
+                }
+                button:hover { text-decoration: underline; }
+                button:focus-visible { outline: 2px solid #2a2a3e; outline-offset: 2px; }
+              </style>
+              <div class="card"><button id="inner" type="button">A button in the shadow</button><slot></slot></div>`
+          }
+        },
+      )
+    </script>
+  </body>
+</html>

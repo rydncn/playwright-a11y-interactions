@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC38: a group of radio buttons</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      input {
+        margin: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <fieldset>
+      <legend>Size</legend>
+      <input id="small" type="radio" name="size" aria-label="Small" />
+      <input id="medium" type="radio" name="size" aria-label="Medium" checked />
+      <input id="large" type="radio" name="size" aria-label="Large" />
+    </fieldset>
+    <fieldset>
+      <legend>Colour</legend>
+      <input id="red" type="radio" name="colour" aria-label="Red" />
+      <input id="blue" type="radio" name="colour" aria-label="Blue" />
+    </fieldset>
+    <input id="alone" type="radio" aria-label="On its own" />
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC55: colours written in oklch() and display-p3</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      #oklch {
+        color: oklch(0.25 0.05 270);
+        background: oklch(0.98 0 0);
+        border-color: oklch(0.25 0.05 270);
+      }
+      #oklch:hover {
+        color: oklch(0.9 0.02 270);
+      }
+      #oklch:focus-visible {
+        outline-color: oklch(0.25 0.05 270);
+      }
+      #p3 {
+        color: color(display-p3 0.1 0.1 0.2);
+        background: color(display-p3 1 1 1);
+        border-color: color(display-p3 0.1 0.1 0.2);
+      }
+      #p3:focus-visible {
+        outline-color: color(display-p3 0.1 0.1 0.2);
+      }
+    </style>
+  </head>
+  <body>
+    <button class="b" id="oklch" type="button">Modern colours</button>
+    <button class="b" id="p3" type="button">Wide colours</button>
+  </body>
+</html>

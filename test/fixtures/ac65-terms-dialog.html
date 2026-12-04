@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC65: a dialog about consent that is not a cookie notice</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      .over {
+        position: fixed;
+        padding: 20px;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+      }
+      #terms {
+        left: 40px;
+        top: 120px;
+      }
+      #cookies {
+        left: 0;
+        right: 0;
+        bottom: 0;
+      }
+      #bar {
+        left: 400px;
+        top: 120px;
+      }
+
+      #charge {
+        left: 40px;
+        top: 320px;
+      }
+      #booking {
+        left: 400px;
+        top: 320px;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="b" id="behind" href="#y">Behind</a>
+    <div class="over" id="terms" role="dialog" aria-label="Terms">
+      <p>To place this order you consent to our terms of sale.</p>
+      <button class="b" id="agree" type="button" onclick="document.title = 'ORDER PLACED'">
+        I agree, place order
+      </button>
+      <button class="b" id="cancel" type="button">Cancel</button>
+    </div>
+    <div class="over" id="bar">
+      <p>We use cookies. <a class="b" id="ok" href="ac13-good.html">OK</a></p>
+    </div>
+    <div class="over" id="cookies">
+      <p>We use cookies to understand how the site is used.</p>
+      <button class="b" type="button" onclick="document.getElementById('cookies').remove()">
+        Accept all
+      </button>
+      <button class="b" type="button" onclick="document.getElementById('cookies').remove()">
+        Reject all
+      </button>
+    </div>
+    <div class="over" id="charge" role="dialog" aria-label="Payment">
+      <p>
+        By continuing you accept our cookie policy and terms of sale, and your card will be charged.
+      </p>
+      <button class="b" type="button" onclick="document.title = 'CHARGED'">
+        Agree and continue
+      </button>
+      <button class="b" type="button">Cancel</button>
+    </div>
+    <div class="over" id="booking">
+      <p>We use cookies.</p>
+      <button class="b" type="button" onclick="document.title = 'BOOKED'">
+        Accept and confirm booking
+      </button>
+    </div>
+  </body>
+</html>

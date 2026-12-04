@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC8: focus indicators</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: transparent;
+        border: 2px solid #1a1a2e;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .button:hover {
+        text-decoration: underline;
+      }
+      .button:focus {
+        outline: none;
+      }
+      .button:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      #faint:focus-visible {
+        outline-color: #f5f5f5;
+      }
+      #none:focus-visible {
+        outline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="button" id="good" type="button">Visible focus</button>
+    <button class="button" id="faint" type="button">Faint focus, 1.09:1</button>
+    <button class="button" id="none" type="button">No focus indicator</button>
+  </body>
+</html>

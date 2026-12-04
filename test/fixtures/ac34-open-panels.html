@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC34: panels that are open</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .button {
+        margin: 8px;
+        padding: 10px 16px;
+        font: inherit;
+        color: #1a1a2e;
+        background: transparent;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .button:hover {
+        text-decoration: underline;
+      }
+      .button:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      #faint:focus-visible {
+        outline-color: #e4e4e4;
+      }
+      [popover] {
+        inset: auto;
+        top: 24px;
+        left: 600px;
+        padding: 16px;
+        border: 2px solid #1a1a2e;
+      }
+      .menu[hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="button" id="opener" type="button" popovertarget="pop">Open the popover</button>
+    <div id="pop" popover="manual">
+      <button class="button" id="in-popover" type="button">In the popover</button>
+    </div>
+    <button class="button" id="toggle" type="button" aria-expanded="true" aria-controls="menu">
+      Menu
+    </button>
+    <div class="menu" id="menu">
+      <a class="button" id="in-menu" href="#">In the open menu</a>
+    </div>
+    <div class="menu" hidden><a class="button" id="in-closed" href="#">In a closed menu</a></div>
+    <details open>
+      <summary class="button" id="summary">More</summary>
+      <button class="button" id="in-details" type="button">In the open details</button>
+    </details>
+    <section inert><button class="button" id="inert" type="button">Inert</button></section>
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="A dialog not yet shown"
+      style="visibility: hidden"
+    >
+      <button class="button" type="button">In a hidden dialog</button>
+    </div>
+    <div role="dialog" aria-modal="true" aria-label="A dialog faded out" style="opacity: 0">
+      <button class="button" type="button" tabindex="-1" style="pointer-events: none">
+        In a faded dialog
+      </button>
+    </div>
+    <script>
+      document.getElementById('pop').showPopover()
+    </script>
+  </body>
+</html>

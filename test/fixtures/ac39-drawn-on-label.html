@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC39: a tick box drawn on its label</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .tick {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+      }
+      label {
+        display: inline-block;
+        margin: 12px;
+        padding: 8px 12px;
+        border: 2px solid #1a1a2e;
+        cursor: pointer;
+      }
+      #good:focus-visible + label {
+        outline: 3px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      #faint:focus-visible + label {
+        box-shadow: 0 0 0 3px #e4e4e4;
+      }
+      .box {
+        position: relative;
+        display: inline-block;
+        margin: 12px;
+        padding-left: 40px;
+      }
+      .box input {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 28px;
+        height: 28px;
+        margin: 0;
+        opacity: 0;
+      }
+      .box label {
+        margin: 0;
+        padding: 2px 0;
+        border: 0;
+      }
+      .box label::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 24px;
+        height: 24px;
+        border: 2px solid #1a1a2e;
+      }
+      #drawn:focus + label::before {
+        border-width: 4px;
+        box-shadow: 0 0 0 3px #f5d90a;
+      }
+    </style>
+  </head>
+  <body>
+    <input class="tick" id="good" type="checkbox" /><label for="good">A clear ring</label>
+    <input class="tick" id="faint" type="checkbox" /><label for="faint">A faint ring</label>
+    <input class="tick" id="none" type="checkbox" /><label for="none">No ring at all</label>
+    <div class="box">
+      <input id="drawn" type="checkbox" /><label for="drawn">A box drawn before the label</label>
+    </div>
+    <div class="box">
+      <input id="undrawn" type="checkbox" /><label for="undrawn">A box with no focus style</label>
+    </div>
+  </body>
+</html>

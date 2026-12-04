@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC11: house rules</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: transparent;
+        border: 2px solid #1a1a2e;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .button:hover {
+        text-decoration: underline;
+      }
+      .button:focus {
+        outline: none;
+      }
+      .button:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      #darkens {
+        background: #1a1a2e;
+        color: #ffffff;
+      }
+      #darkens:hover {
+        background: #000000;
+        border-color: #000000;
+        text-decoration: none;
+      }
+      #darkens:focus-visible {
+        outline-color: #1a1a2e;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="button" id="darkens" type="button">Darkens, no underline</button>
+  </body>
+</html>

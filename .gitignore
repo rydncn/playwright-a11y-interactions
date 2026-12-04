@@ -1,0 +1,12 @@
+node_modules
+dist
+reports
+test-results
+playwright-report
+.env*
+!.env.example
+/.claude/*
+!/.claude/settings.json
+!/.claude/playbook.json
+!/.claude/hooks/
+!/.claude/rules/

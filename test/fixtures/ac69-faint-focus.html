@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC69: a focus change too faint to see</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      .b:focus-visible {
+        outline: none;
+      }
+      #fill:focus-visible {
+        background: #fafafa;
+      }
+      #glow:focus-visible {
+        box-shadow: 0 0 6px rgba(0, 0, 0, 0.08);
+      }
+      #step:focus-visible {
+        color: #1a1a2f;
+      }
+      #mid:focus-visible {
+        background: #c8c8c8;
+      }
+      #clear:focus-visible {
+        background: #1a1a2e;
+        color: #ffffff;
+      }
+
+      #border-step:focus-visible {
+        border-color: #1a1a2f;
+      }
+      #over-border:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: -2px;
+      }
+      #halo:focus-visible {
+        box-shadow: 0 0 8px 3px #1a1a2e;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="b" id="fill" type="button">Fill 1.04:1</button>
+    <button class="b" id="glow" type="button">Soft glow</button>
+    <button class="b" id="step" type="button">One-step colour</button>
+    <button class="b" id="mid" type="button">A grey fill</button>
+    <button class="b" id="clear" type="button">A clear fill</button>
+    <button class="b" id="border-step" type="button">One-step border</button>
+    <button class="b" id="over-border" type="button">Outline over its own border</button>
+    <button class="b" id="halo" type="button">A strong soft glow</button>
+  </body>
+</html>

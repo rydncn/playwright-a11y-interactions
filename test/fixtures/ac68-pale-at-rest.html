@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC68: a label that already fails at rest</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      .pale {
+        color: #aaaaaa;
+      }
+      #same:hover {
+        text-decoration: underline;
+      }
+      #paler:hover {
+        color: #cccccc;
+      }
+      #darker:hover {
+        color: #999999;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="pale" id="same" href="#x">Pale at rest and in hover</a>
+    <a class="pale" id="paler" href="#x">Pale at rest, paler in hover</a>
+    <a class="pale" id="darker" href="#x">Pale at rest, a little less so in hover</a>
+  </body>
+</html>

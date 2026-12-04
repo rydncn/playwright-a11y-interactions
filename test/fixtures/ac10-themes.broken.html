@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC10: themes</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: transparent;
+        border: 2px solid #1a1a2e;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .button:hover {
+        text-decoration: underline;
+      }
+      .button:focus {
+        outline: none;
+      }
+      .button:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      @media (prefers-color-scheme: dark) {
+        body {
+          background: #0f1424;
+          color: #e8e9f0;
+        }
+        .button {
+          color: #e8e9f0;
+          border-color: #e8e9f0;
+        }
+        .button:hover {
+          color: #4b5268;
+        }
+        .button:focus-visible {
+          outline-color: #e8e9f0;
+        }
+      }
+      [data-theme='high'] body,
+      html[data-theme='high'] body {
+        background: #000000;
+        color: #ffffff;
+      }
+      html[data-theme='high'] .button {
+        color: #ffffff;
+        border-color: #ffffff;
+      }
+      html[data-theme='high'] .button:hover {
+        color: #333333;
+      }
+      html[data-theme='high'] .button:focus-visible {
+        outline-color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="button" type="button">Fine in light, 2.36:1 on hover in dark</button>
+  </body>
+</html>

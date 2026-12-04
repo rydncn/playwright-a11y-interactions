@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC31: text on a fill of its own</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .band {
+        padding: 16px;
+        background: #202020;
+      }
+      .band a {
+        display: inline-block;
+        margin: 8px;
+        color: #ffffff;
+        text-decoration: none;
+      }
+      .band a:hover {
+        color: #000000;
+      }
+      #swept:hover span {
+        background: linear-gradient(#d0d0d0, #303030);
+      }
+      #filled:hover span {
+        background: #d0d0d0;
+      }
+      #murky:hover span {
+        background: #303030;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="band">
+      <a id="swept" href="#"><span>Swept with a gradient</span></a>
+      <a id="filled" href="#"><span>Filled with a colour</span></a>
+      <a id="murky" href="#"><span>Filled with a dark colour</span></a>
+    </div>
+  </body>
+</html>

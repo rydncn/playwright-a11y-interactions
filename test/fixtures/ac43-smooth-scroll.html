@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC43: a page that scrolls smoothly</title>
+    <style>
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      a {
+        display: block;
+        margin-bottom: 2400px;
+        color: #1a1a2e;
+      }
+      a:hover {
+        text-decoration-thickness: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <a id="top" href="#">At the top</a>
+    <a id="middle" href="#">A long way down</a>
+    <a id="bottom" href="#">Further still</a>
+  </body>
+</html>

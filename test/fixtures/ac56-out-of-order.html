@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC56: controls taken out of the Tab order or pointer reach on purpose</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <div role="tablist">
+      <button class="b" role="tab" aria-selected="true" id="t1" type="button">One</button>
+      <button class="b" role="tab" tabindex="-1" id="t2" type="button">Two</button>
+      <button class="b" role="tab" tabindex="-1" id="t3" type="button">Three</button>
+    </div>
+    <a class="b" id="card" href="#x" tabindex="-1" aria-hidden="true">Duplicate card link</a>
+    <a class="b" id="title" href="#x">Card title</a>
+    <a
+      class="b"
+      id="off"
+      href="#x"
+      aria-disabled="true"
+      tabindex="-1"
+      style="pointer-events: none; opacity: 0.65"
+      >Disabled link button</a
+    >
+    <div class="b" id="div" role="button">Not focusable at all</div>
+  </body>
+</html>

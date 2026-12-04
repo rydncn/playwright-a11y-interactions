@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC5: edge loses contrast on hover</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: transparent;
+        border: 2px solid #1a1a2e;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .button:hover {
+        text-decoration: underline;
+      }
+      .button:focus {
+        outline: none;
+      }
+      .button:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      .band {
+        background: #ffc72c;
+        padding: 16px;
+        margin-top: 16px;
+      }
+      #icon {
+        width: 44px;
+        height: 44px;
+        padding: 0;
+      }
+      #icon span {
+        display: block;
+        width: 16px;
+        height: 16px;
+        margin: auto;
+        background: #1a1a2e;
+        border-radius: 50%;
+      }
+      #icon:hover,
+      #on-white:hover {
+        background: #f5f5f5;
+        border-color: #f5f5f5;
+      }
+      #on-band:hover {
+        background: #ffe784;
+        border-color: #ffe784;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="button" id="on-white" type="button">On white, 1.09:1 on hover</button>
+    <button class="button" id="icon" type="button" aria-label="Record"><span></span></button>
+    <div class="band">
+      <button class="button" id="on-band" type="button">On the band, 1.26:1 on hover</button>
+    </div>
+  </body>
+</html>

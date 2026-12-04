@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC41: a fill swept in with a one-colour gradient</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .band {
+        padding: 24px;
+        background: #14161a;
+      }
+      a {
+        display: inline-block;
+        margin: 8px;
+        padding: 4px 8px;
+        color: #ffffff;
+        text-decoration: none;
+        background: linear-gradient(#ffffff, #ffffff) no-repeat 0 100% / 100% 1px;
+      }
+      a:hover {
+        background-size: 100% 100%;
+      }
+      #good:hover {
+        color: #14161a;
+      }
+      #half:hover {
+        color: #14161a;
+        background-size: 50% 100%;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="band">
+      <a id="good" href="#">The fill sweeps in and the text turns dark</a>
+      <a id="lost" href="#">The fill sweeps in and the text stays white</a>
+      <a id="half" href="#">The fill covers half of the text</a>
+    </div>
+  </body>
+</html>

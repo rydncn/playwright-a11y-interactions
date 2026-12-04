@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC29: a skip link that appears on focus</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .skip {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      .skip:focus {
+        position: static;
+        display: block;
+        width: auto;
+        height: auto;
+        padding: 12px;
+        clip: auto;
+        clip-path: none;
+        color: #1a1a2e;
+        background: #f5d90a;
+        outline: 3px solid #f5d90a;
+      }
+      /* Takes focus, and stays clipped to nothing. */
+      .never {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
+      /* A legacy clip that shows a region: all of this link is seen. */
+      .held {
+        position: relative;
+        height: 60px;
+      }
+      #clip-shown {
+        position: absolute;
+        left: 6px;
+        top: 6px;
+        clip: rect(0px, 300px, 60px, 0px);
+      }
+      /* A hidden button whose focus is shown on a stand-in beside it. */
+      .vh {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+      }
+      .vh:focus-visible + span {
+        outline: 2px solid #1a1a2e;
+      }
+      .plain:focus {
+        outline: none;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" id="skip" href="#main">Skip to main content</a>
+    <a class="never" id="never" href="#main">Skip that never shows</a>
+    <div class="held">
+      <a id="clip-shown" href="#main">A link with a clip that hides nothing</a>
+    </div>
+    <p>
+      <button class="vh" id="stand-in" type="button">Open menu</button
+      ><span aria-hidden="true">Menu</span>
+    </p>
+    <main id="main"><a class="plain" id="plain" href="#">A link with no focus style</a></main>
+  </body>
+</html>

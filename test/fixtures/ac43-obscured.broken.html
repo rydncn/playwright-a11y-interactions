@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC43: focus hidden behind a banner</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+
+      a {
+        display: block;
+        width: 200px;
+        margin: 8px;
+        color: #1a1a2e;
+      }
+      a:hover {
+        text-decoration-thickness: 3px;
+      }
+      .spacer {
+        height: 580px;
+      }
+      .banner {
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 120px;
+        background: #1a1a2e;
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <a id="top" href="#">A link at the top</a>
+    <div class="spacer"></div>
+    <a id="low" href="#">A link far down the page</a>
+    <div class="spacer"></div>
+    <div class="banner">A banner fixed to the bottom of the window</div>
+  </body>
+</html>

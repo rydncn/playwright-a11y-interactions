@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC50: a pass-through layer beside a control far down a long page</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .filler p {
+        margin: 0;
+      }
+      .stage {
+        position: relative;
+        padding: 30px;
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+        background: #222222;
+        pointer-events: none;
+      }
+      #far {
+        position: relative;
+        color: #dddddd;
+      }
+      #far:hover {
+        color: #333333;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="filler" id="filler"></div>
+    <script>
+      // More elements than any one search of the page will look through.
+      const filler = document.getElementById('filler')
+      for (let i = 0; i < 2000; i += 1) {
+        const p = document.createElement('p')
+        p.appendChild(document.createElement('span')).textContent = 'x'
+        filler.appendChild(p)
+      }
+    </script>
+    <div class="stage">
+      <div class="layer"></div>
+      <a id="far" href="#x">Light text over a dark sibling</a>
+    </div>
+  </body>
+</html>

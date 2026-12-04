@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC60: a hover that shifts the control with layout</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      #lifts:hover {
+        position: relative;
+        top: -3px;
+      }
+      #sinks:hover {
+        margin-top: 14px;
+        color: #bbbbbb;
+      }
+
+      #jumps:hover {
+        position: relative;
+        left: 300px;
+      }
+    </style>
+  </head>
+  <body>
+    <a class="b" id="lifts" href="#x">Lifts with top</a>
+    <a class="b" id="sinks" href="#x">Sinks with margin and fades</a>
+    <p><a class="b" id="jumps" href="#x">Jumps away</a></p>
+  </body>
+</html>

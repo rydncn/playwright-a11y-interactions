@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC21: the wrapper changes on hover</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: transparent;
+        border: 2px solid #1a1a2e;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .button:hover {
+        text-decoration: underline;
+      }
+      .button:focus {
+        outline: none;
+      }
+      .button:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      .item {
+        border: 2px solid #949494;
+        border-radius: 8px;
+      }
+      .item:hover {
+        border-color: #1a1a2e;
+      }
+      .item summary {
+        display: block;
+        padding: 16px;
+        cursor: pointer;
+      }
+      .item summary:focus-visible {
+        outline: 2px solid #1a1a2e;
+      }
+    </style>
+  </head>
+  <body>
+    <details class="item">
+      <summary id="question">A question whose card outlines on hover</summary>
+      <p>An answer.</p>
+    </details>
+  </body>
+</html>

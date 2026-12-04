@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC57: over a gradient, below the fold</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      .spacer {
+        height: 1600px;
+      }
+      .band {
+        padding: 30px;
+        background: linear-gradient(90deg, #ffffff, #eeeeee);
+      }
+      #pale:focus-visible {
+        color: #bbbbbb;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="spacer"></div>
+    <div class="band">
+      <a class="b" id="low" href="#x">On a pale gradient, below the fold</a>
+      <a class="b" id="pale" href="#x">Fades when focused</a>
+    </div>
+  </body>
+</html>

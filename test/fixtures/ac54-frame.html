@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC54: a frame full of links comes first</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe
+      title="A frame of links"
+      style="width: 600px; height: 60px"
+      srcdoc='<a href="#f0">F0</a> <a href="#f1">F1</a> <a href="#f2">F2</a> <a href="#f3">F3</a> <a href="#f4">F4</a> <a href="#f5">F5</a> <a href="#f6">F6</a> <a href="#f7">F7</a> <a href="#f8">F8</a> <a href="#f9">F9</a> <a href="#f10">F10</a> <a href="#f11">F11</a>'
+    ></iframe>
+    <p><button class="b" id="m1" type="button">After the frame</button></p>
+  </body>
+</html>

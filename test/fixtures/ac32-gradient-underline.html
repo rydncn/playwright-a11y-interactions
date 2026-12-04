@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC32: an underline drawn with a gradient</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      a {
+        display: inline-block;
+        margin: 16px;
+        color: #1a1a2e;
+        text-decoration: none;
+      }
+      #grows {
+        background: linear-gradient(#1a1a2e, #1a1a2e) no-repeat 0 100% / 0 2px;
+      }
+      #grows:hover {
+        background-size: 100% 2px;
+      }
+      #fixed {
+        background: linear-gradient(#1a1a2e, #1a1a2e) no-repeat 0 100% / 100% 2px;
+      }
+      #washed {
+        padding: 8px;
+      }
+      #washed:hover {
+        background: linear-gradient(#ffffff, #1a1a2e);
+      }
+    </style>
+  </head>
+  <body>
+    <a id="grows" href="#">An underline that draws in on hover</a>
+    <a id="fixed" href="#">An underline that never changes</a>
+    <a id="washed" href="#">Text over a real gradient</a>
+  </body>
+</html>

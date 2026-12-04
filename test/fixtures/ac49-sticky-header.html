@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC49: a sticky header hides focus going backwards</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 160px 24px 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      header {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 140px;
+        background: #e8e8ee;
+        border-bottom: 2px solid #1a1a2e;
+      }
+      li {
+        margin: 48px 0;
+      }
+      a {
+        color: #1a1a2e;
+      }
+      a:hover {
+        text-decoration-thickness: 3px;
+      }
+      a:focus-visible {
+        outline: 3px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      html.padded {
+        scroll-padding-top: 160px;
+      }
+    </style>
+  </head>
+  <body>
+    <header>A header that stays at the top of the window</header>
+    <ul>
+      <li><a id="l1" href="#">First link</a></li>
+      <li><a id="l2" href="#">Second link</a></li>
+      <li><a id="l3" href="#">Third link</a></li>
+      <li><a id="l4" href="#">Fourth link</a></li>
+      <li><a id="l5" href="#">Fifth link</a></li>
+      <li><a id="l6" href="#">Sixth link</a></li>
+      <li><a id="l7" href="#">Seventh link</a></li>
+      <li><a id="l8" href="#">Eighth link</a></li>
+      <li><a id="l9" href="#">Ninth link</a></li>
+      <li><a id="l10" href="#">Tenth link</a></li>
+      <li><a id="l11" href="#">Eleventh link</a></li>
+      <li><a id="l12" href="#">Twelfth link</a></li>
+      <li><a id="l13" href="#">Thirteenth link</a></li>
+      <li><a id="l14" href="#">Fourteenth link</a></li>
+      <li><a id="l15" href="#">Fifteenth link</a></li>
+      <li><a id="l16" href="#">Sixteenth link</a></li>
+    </ul>
+  </body>
+</html>

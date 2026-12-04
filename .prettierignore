@@ -1,0 +1,10 @@
+dist
+reports
+test-results
+playwright-report
+package-lock.json
+.claude/hooks
+scripts/check-criteria.mjs
+scripts/audit.mjs
+scripts/review-gate.mjs
+scripts/check-rules.cjs

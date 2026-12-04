@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC22: focus is moved to the end first</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .button {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: transparent;
+        border: 2px solid #1a1a2e;
+        border-radius: 4px;
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .button:hover {
+        text-decoration: underline;
+      }
+      .button:focus {
+        outline: none;
+      }
+      .button:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="button" id="one" type="button">One</button>
+    <button class="button" id="two" type="button">Two</button>
+    <div role="dialog" aria-label="A banner">
+      <button class="button" id="banner" type="button">Accept</button>
+    </div>
+    <script>
+      // Like a cookie banner: the first Tab press is taken to the banner, at the
+      // end of the page, so the next one passes through the body.
+      document.addEventListener(
+        'keydown',
+        (e) => {
+          if (e.key !== 'Tab') return
+          e.preventDefault()
+          document.getElementById('banner').focus()
+        },
+        { once: true },
+      )
+    </script>
+  </body>
+</html>

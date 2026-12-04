@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC52: a filter is never passed unread</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      #filtered {
+        background: #1a1a2e;
+        color: #ffffff;
+      }
+      #filtered:hover {
+        filter: opacity(0.15);
+        text-decoration: none;
+      }
+      /* A shadow drawn with a filter changes no colour of what it is under. */
+      .shadowed:hover {
+        filter: drop-shadow(rgba(0, 0, 0, 0.12) 4px 8px 8px);
+      }
+
+      /* Fading done on the span that holds the text, not on the control. */
+      #span-opacity:hover .t {
+        opacity: 0.1;
+      }
+      #span-filter:hover .t {
+        filter: opacity(0.1);
+      }
+    </style>
+  </head>
+  <body>
+    <button class="b" id="filtered" type="button">Filter opacity</button>
+    <button class="b" id="plain" type="button">Plain</button>
+    <span class="shadowed"><button class="b" id="shadowed" type="button">Shadowed</button></span>
+    <button class="b" id="span-opacity" type="button">
+      <span class="t">Fades by opacity</span>
+    </button>
+    <button class="b" id="span-filter" type="button"><span class="t">Fades by filter</span></button>
+  </body>
+</html>

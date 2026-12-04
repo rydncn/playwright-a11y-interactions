@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC33: an open modal dialog</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .button {
+        margin: 8px;
+        padding: 10px 16px;
+        font: inherit;
+        color: #1a1a2e;
+        background: transparent;
+        border: 2px solid #1a1a2e;
+        cursor: pointer;
+      }
+      .button:hover {
+        text-decoration: underline;
+      }
+      .button:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      #faint:focus-visible {
+        outline-color: #e4e4e4;
+      }
+      dialog {
+        padding: 24px;
+        border: 2px solid #1a1a2e;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="button" id="behind" type="button">Behind the dialog</button>
+    <a id="also-behind" href="#">A link behind it</a>
+    <dialog id="dialog" aria-label="A dialog">
+      <button class="button" id="confirm" type="button">Confirm</button>
+      <button class="button" id="faint" type="button">A faint ring</button>
+      <button class="button" id="close" type="button">Close</button>
+    </dialog>
+    <script>
+      document.getElementById('dialog').showModal()
+    </script>
+  </body>
+</html>

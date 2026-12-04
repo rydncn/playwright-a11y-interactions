@@ -1,0 +1,17 @@
+{
+  "playbook": "1.0.0",
+  "tickets": {
+    "source": "github"
+  },
+  "commands": {
+    "test": "npm run test:ci",
+    "testChanged": "npm run test:changed",
+    "e2e": "npm run test:e2e",
+    "lint": "npm run lint",
+    "typecheck": "npm run typecheck",
+    "format": "npx prettier --write .",
+    "formatCheck": "npx prettier --check ."
+  },
+  "oneWayPaths": ["src/index.ts", "src/cli.ts"],
+  "checks": ["review-gate", "criteria", "dependency-audit"]
+}

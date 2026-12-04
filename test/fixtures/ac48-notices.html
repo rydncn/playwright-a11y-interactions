@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC48: notices over the page</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      a {
+        display: block;
+        width: 200px;
+        margin: 8px;
+        color: #1a1a2e;
+      }
+      a:hover {
+        text-decoration-thickness: 3px;
+      }
+      button {
+        font: inherit;
+        padding: 8px 12px;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #ffffff;
+      }
+      button:hover {
+        text-decoration: underline;
+      }
+      a:focus-visible {
+        outline: 3px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+      button:focus-visible {
+        outline: 3px solid #fbbf24;
+        outline-offset: 2px;
+      }
+      .spacer {
+        height: 580px;
+      }
+      #cookies,
+      #offer {
+        position: fixed;
+        left: 0;
+        background: #1a1a2e;
+        color: #ffffff;
+      }
+      #cookies {
+        right: 0;
+        bottom: 0;
+        height: 120px;
+      }
+      #offer {
+        top: 0;
+        width: 320px;
+        height: 90px;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <a id="top" href="#">A link at the top</a>
+    <div class="spacer"></div>
+    <a id="low" href="#">A link far down the page</a>
+    <div class="spacer"></div>
+    <div id="offer">
+      Join our newsletter
+      <button id="close-offer" type="button" aria-label="Close">×</button>
+    </div>
+    <div id="cookies">
+      We use cookies to understand how the site is used.
+      <button id="settings" type="button">Cookie settings</button>
+      <button id="accept" type="button">Accept all</button>
+      <button id="reject" type="button">Reject all</button>
+    </div>
+    <script>
+      for (const button of document.querySelectorAll('button')) {
+        button.addEventListener('click', () => {
+          if (button.id === 'settings') return
+          button.parentElement.hidden = true
+          document.body.dataset[button.parentElement.id] = button.id
+        })
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC51: every run of text in a control is judged</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      #fades:hover .price {
+        color: #eeeeee;
+      }
+      #keeps:hover .price {
+        text-decoration: underline;
+      }
+      .on-gradient {
+        padding: 20px;
+        background: linear-gradient(90deg, #ffffff, #f4f4f4);
+      }
+      #over:hover .price {
+        color: #dddddd;
+      }
+
+      /* One run already fails at rest; the other starts failing in hover. */
+      .hides .p {
+        color: #aaaaaa;
+      }
+      .hides:hover .m {
+        color: #999999;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="b" id="fades" type="button">
+      <span>Buy now</span> <span class="price">£10 a month</span>
+    </button>
+    <button class="b" id="keeps" type="button">
+      <span>Buy now</span> <span class="price">£10 a month</span>
+    </button>
+    <div class="on-gradient">
+      <a id="over" href="#x"><span>Read more</span> <span class="price">about prices</span></a>
+    </div>
+    <button class="b hides" id="hides" type="button">
+      <span class="m">Buy now</span> <span class="p">£10</span>
+    </button>
+    <div class="on-gradient">
+      <a class="hides" id="hides-over" href="#x"
+        ><span class="m">Read more</span> <span class="p">about prices</span></a
+      >
+    </div>
+  </body>
+</html>

@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC50: what is painted behind the text is not an ancestor's background</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      .b {
+        display: inline-block;
+        padding: 10px 16px;
+        margin: 8px;
+        font: inherit;
+        color: #1a1a2e;
+        background: #ffffff;
+        border: 2px solid #1a1a2e;
+        text-decoration: none;
+      }
+      .b:hover {
+        text-decoration: underline;
+      }
+      .b:focus-visible {
+        outline: 2px solid #1a1a2e;
+        outline-offset: 2px;
+      }
+
+      /* A fill drawn by a pseudo-element, swept in on hover. */
+      .sweep {
+        position: relative;
+        z-index: 0;
+        background: #1a1a2e;
+        color: #ffffff;
+      }
+      .sweep::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: #ffffff;
+        transform: scaleX(0);
+        transform-origin: left;
+      }
+      .sweep:hover::before {
+        transform: scaleX(1);
+      }
+      #pseudo-ok {
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      #pseudo-ok::before {
+        background: #1a1a2e;
+      }
+      #pseudo-ok:hover {
+        color: #ffffff;
+      }
+      /* A fill drawn by a child element, faded in on hover. */
+      #child {
+        position: relative;
+        background: #1a1a2e;
+        color: #ffffff;
+      }
+      #child .bg {
+        position: absolute;
+        inset: 0;
+        background: #ffffff;
+        opacity: 0;
+      }
+      #child:hover .bg {
+        opacity: 1;
+      }
+      #child .t {
+        position: relative;
+      }
+      /* A dark layer that is a sibling of the link, not an ancestor. */
+      .stage {
+        position: relative;
+        padding: 30px;
+        margin: 8px 0;
+      }
+      .stage .layer {
+        position: absolute;
+        inset: 0;
+        background: #222222;
+      }
+      #sibling {
+        position: relative;
+        color: #e8e8e8;
+      }
+      #sibling:hover {
+        color: #333333;
+      }
+      /* A caption over a picture that is an element, not a background. */
+      .card {
+        position: relative;
+        display: inline-block;
+        width: 320px;
+        height: 180px;
+        margin: 8px;
+      }
+      .card img {
+        display: block;
+      }
+      .cap {
+        position: absolute;
+        left: 12px;
+        bottom: 12px;
+        color: #ffffff;
+      }
+      #caption:hover .cap {
+        color: #444444;
+      }
+      #caption-ok:hover .cap {
+        text-decoration: underline;
+      }
+
+      /* The same fills, written so the pointer passes through them. */
+      #child-through {
+        position: relative;
+        background: #1a1a2e;
+        color: #ffffff;
+      }
+      #child-through .bg {
+        position: absolute;
+        inset: 0;
+        background: #ffffff;
+        opacity: 0;
+        pointer-events: none;
+      }
+      #child-through:hover .bg {
+        opacity: 1;
+      }
+      #child-through .t {
+        position: relative;
+      }
+      .stage .through {
+        pointer-events: none;
+      }
+      #sibling-through {
+        position: relative;
+        color: #dddddd;
+      }
+      #sibling-through:hover {
+        color: #333333;
+      }
+      /* The same again, with the fill one level down inside its wrapper. */
+      #nested-through {
+        position: relative;
+        color: #dddddd;
+      }
+      #nested-through:hover {
+        color: #333333;
+      }
+    </style>
+  </head>
+  <body>
+    <button class="b sweep" id="pseudo" type="button">White on a white pseudo fill</button>
+    <button class="b sweep" id="pseudo-ok" type="button">White on a dark pseudo fill</button>
+    <a class="b" id="child" href="#x"
+      ><span class="bg"></span><span class="t">White on a white child</span></a
+    >
+    <div class="stage">
+      <div class="layer"></div>
+      <a id="sibling" href="#x">Dark text over a dark sibling</a>
+    </div>
+    <a class="card" id="caption" href="#x"
+      ><img
+        alt=""
+        width="320"
+        height="180"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Crect width='320' height='180' fill='%231c1c28'/%3E%3C/svg%3E"
+      /><span class="cap">Caption that fades over a picture</span></a
+    >
+    <a class="card" id="caption-ok" href="#x"
+      ><img
+        alt=""
+        width="320"
+        height="180"
+        src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='180'%3E%3Crect width='320' height='180' fill='%231c1c28'/%3E%3C/svg%3E"
+      /><span class="cap">Caption that stays white</span></a
+    >
+    <a class="b" id="child-through" href="#x"
+      ><span class="bg"></span><span class="t">White on a white child</span></a
+    >
+    <div class="stage">
+      <div class="layer through"></div>
+      <a id="sibling-through" href="#x">Text over a dark sibling</a>
+    </div>
+    <div class="stage">
+      <div class="through"><div class="layer"></div></div>
+      <a id="nested-through" href="#x">Text over a dark layer in a wrapper</a>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC26: a link that wraps</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      p {
+        width: 260px;
+        margin: 0;
+      }
+      a {
+        color: #1a1a2e;
+      }
+      a:hover {
+        text-decoration-thickness: 3px;
+      }
+    </style>
+  </head>
+  <body>
+    <p>
+      The words before the link fill the line, so that
+      <a id="wrapped" href="#">this link starts on one line and ends on the next</a>
+      and the words after it carry on further down the page for a while.
+    </p>
+  </body>
+</html>

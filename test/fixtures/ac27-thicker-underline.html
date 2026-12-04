@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>AC27: a thicker underline on hover</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 24px;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+        background: #ffffff;
+        color: #1a1a2e;
+      }
+      a {
+        display: inline-block;
+        margin: 16px;
+        color: #1a1a2e;
+        text-decoration-thickness: 1px;
+      }
+      #thicker:hover {
+        text-decoration-thickness: 3px;
+      }
+      #still:hover {
+        text-decoration-thickness: 1px;
+      }
+    </style>
+  </head>
+  <body>
+    <a id="thicker" href="#">A link whose underline thickens</a>
+    <a id="still" href="#">A link that does not change</a>
+  </body>
+</html>
