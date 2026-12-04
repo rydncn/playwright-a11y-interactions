@@ -11,7 +11,7 @@ It also gives **advice** that never fails a test (a labelled button whose edge f
 
 It is not a full accessibility checker and passing it does not make a page conform to WCAG. It looks only at what cannot be seen until someone interacts with the page. Everything a page shows at rest, including states that stay put once set (checked, selected, invalid), is a job for [axe](https://github.com/dequelabs/axe-core) or a similar checker, and much of accessibility needs a person. Run this beside those, not instead of them.
 
-> **Status: pre-release.** It is not on npm yet. Its acceptance tests (one or more for every behaviour described here) run in Chromium, Firefox and WebKit, but it has been run on only a handful of real sites, so expect rough edges and please report them.
+> **Status: 0.1, the first release.** Its acceptance tests (one or more for every behaviour described here) run in Chromium, Firefox and WebKit, but it has been run on only a handful of real sites, so expect rough edges and please report them.
 
 ## Why it exists
 
@@ -34,16 +34,6 @@ What this one adds, as far as its author found when comparing them: the same che
 ## Start in five minutes
 
 You need a project with [Playwright Test](https://playwright.dev/docs/intro) (1.40 or later) and Node 20.19 or later. It is an ES module. A TypeScript test file can import it whether or not your project's `package.json` has `"type": "module"`; CI installs the packed package into both kinds of project and runs this first test there.
-
-Until 0.1 is on npm, install it from this repository:
-
-```bash
-git clone https://github.com/rydncn/playwright-a11y-interactions
-cd playwright-a11y-interactions && npm ci && npm run build && npm pack
-cd your-project && npm install --save-dev path/to/playwright-a11y-interactions-0.1.0.tgz
-```
-
-Once it is published, this is all you need:
 
 ```bash
 npm install --save-dev playwright-a11y-interactions
