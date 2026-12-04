@@ -35,18 +35,22 @@ const fold = (s) =>
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
-// A short word (initials, say) matches only on its own, so `abc` does not
-// fail on "crabcake". A longer one also matches inside other words, so a
-// codename still fails in `codenameApp` or `codename-site`.
+// Each entry is a word or a phrase. A phrase matches however its words are
+// joined: spaces, a line break, a hyphen, an underscore, a dot or nothing,
+// so "Example Studio" also catches `example-studio` and `ExampleStudio`.
+// A short entry (initials, say) matches only on its own, so `abc` does not
+// fail on "crabcake"; a longer one also matches inside other words, so a
+// codename still fails in `codenameApp`.
 const SHORT = 6
 const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
-const needles = words
-  .map(fold)
-  .map((w) =>
-    w.length < SHORT
-      ? (h) => new RegExp(`(?<![\\p{L}\\p{N}])${escape(w)}(?![\\p{L}\\p{N}])`, 'u').test(h)
-      : (h) => h.includes(w),
-  )
+const needles = words.map(fold).map((w) => {
+  const parts = w.split(/[\s_.-]+/).filter(Boolean)
+  const body = parts.map(escape).join('[\\s_.-]*')
+  const short = parts.join('').length < SHORT
+  const pattern = short ? `(?<![\\p{L}\\p{N}])${body}(?![\\p{L}\\p{N}])` : body
+  const re = new RegExp(pattern, 'u')
+  return (h) => re.test(h)
+})
 const hits = []
 
 const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
