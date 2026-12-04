@@ -35,7 +35,18 @@ const fold = (s) =>
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
-const needles = words.map(fold)
+// A short word (initials, say) matches only on its own, so `abc` does not
+// fail on "crabcake". A longer one also matches inside other words, so a
+// codename still fails in `codenameApp` or `codename-site`.
+const SHORT = 6
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const needles = words
+  .map(fold)
+  .map((w) =>
+    w.length < SHORT
+      ? (h) => new RegExp(`(?<![\\p{L}\\p{N}])${escape(w)}(?![\\p{L}\\p{N}])`, 'u').test(h)
+      : (h) => h.includes(w),
+  )
 const hits = []
 
 const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
@@ -50,13 +61,13 @@ for (const file of files) {
   }
   const haystack = fold(`${file}\n${text}`)
   needles.forEach((needle, i) => {
-    if (haystack.includes(needle)) hits.push(`${file}: private word ${i + 1}`)
+    if (needle(haystack)) hits.push(`${file}: private word ${i + 1}`)
   })
 }
 
 const log = fold(execFileSync('git', ['log', '--format=%an%n%ae%n%B'], { encoding: 'utf8' }))
 needles.forEach((needle, i) => {
-  if (log.includes(needle)) hits.push(`commit messages: private word ${i + 1}`)
+  if (needle(log)) hits.push(`commit messages: private word ${i + 1}`)
 })
 
 // Report by position in the list, never the word itself: CI logs are public.
