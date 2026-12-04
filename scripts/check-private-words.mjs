@@ -35,7 +35,22 @@ const fold = (s) =>
     .normalize('NFD')
     .replace(/\p{Diacritic}/gu, '')
     .toLowerCase()
-const needles = words.map(fold)
+// Each entry is a word or a phrase. A phrase matches however its words are
+// joined: spaces, a line break, a hyphen, an underscore, a dot or nothing,
+// so "Example Studio" also catches `example-studio` and `ExampleStudio`.
+// A short entry (initials, say) matches only on its own, so `abc` does not
+// fail on "crabcake"; a longer one also matches inside other words, so a
+// codename still fails in `codenameApp`.
+const SHORT = 6
+const escape = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+const needles = words.map(fold).map((w) => {
+  const parts = w.split(/[\s_.-]+/).filter(Boolean)
+  const body = parts.map(escape).join('[\\s_.-]*')
+  const short = parts.join('').length < SHORT
+  const pattern = short ? `(?<![\\p{L}\\p{N}])${body}(?![\\p{L}\\p{N}])` : body
+  const re = new RegExp(pattern, 'u')
+  return (h) => re.test(h)
+})
 const hits = []
 
 const files = execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
@@ -50,13 +65,13 @@ for (const file of files) {
   }
   const haystack = fold(`${file}\n${text}`)
   needles.forEach((needle, i) => {
-    if (haystack.includes(needle)) hits.push(`${file}: private word ${i + 1}`)
+    if (needle(haystack)) hits.push(`${file}: private word ${i + 1}`)
   })
 }
 
 const log = fold(execFileSync('git', ['log', '--format=%an%n%ae%n%B'], { encoding: 'utf8' }))
 needles.forEach((needle, i) => {
-  if (log.includes(needle)) hits.push(`commit messages: private word ${i + 1}`)
+  if (needle(log)) hits.push(`commit messages: private word ${i + 1}`)
 })
 
 // Report by position in the list, never the word itself: CI logs are public.
