@@ -25,6 +25,8 @@ const TEXT = 4.5
 const LARGE_TEXT = 3
 const NON_TEXT = 3
 const BROWSER_RING = 'rgb(16,16,16)'
+/** A colour inside a box-shadow value. */
+const COLOUR = /(rgba?\([^)]*\)|color\([^)]*\)|#[0-9a-f]{6,8})/i
 
 const hex = (c: Rgba): string =>
   '#' + [c.r, c.g, c.b].map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')
@@ -57,11 +59,8 @@ const ink = (m: Measurement): Rgba =>
 const visibleSide = (s: Side): boolean =>
   s.width > 0 && s.style !== 'none' && s.style !== 'hidden' && parseColour(s.color).a > 0
 
-const outlineShown = (m: Measurement): boolean =>
-  m.outline.width > 0 &&
-  m.outline.style !== 'none' &&
-  m.outline.style !== 'hidden' &&
-  parseColour(m.outline.color).a > 0
+const outlineShown = (o: Measurement['outline']): boolean =>
+  o.width > 0 && o.style !== 'none' && o.style !== 'hidden' && parseColour(o.color).a > 0
 
 /**
  * The solid rings a box-shadow draws: no blur, and a spread or an offset, so
@@ -84,7 +83,7 @@ export function rings(shadow: string): { colour: Rgba; inset: boolean }[] {
   parts.push(shadow.slice(start))
   const found: { colour: Rgba; inset: boolean }[] = []
   for (const part of parts) {
-    const colour = /(rgba?\([^)]*\)|color\([^)]*\)|#[0-9a-f]{6,8})/i.exec(part)?.[1]
+    const colour = COLOUR.exec(part)?.[1]
     if (colour === undefined) continue
     const rest = part.replace(colour, ' ')
     const lengths = (rest.match(/-?[\d.]+px/g) ?? []).map((n) => parseFloat(n))
@@ -97,17 +96,17 @@ export function rings(shadow: string): { colour: Rgba; inset: boolean }[] {
   return found
 }
 
+/** Whether this outline is the browser's own focus ring, not one the page styled. */
+const ownRing = (o: Measurement['outline']): boolean =>
+  o.style === 'auto' && (o.native === true || isBrowserRing(o.color))
+const isBrowserRing = (colour: string): boolean => colour.replace(/\s/g, '') === BROWSER_RING
+
 /**
  * How well the focus indicator stands out: the best contrast between any of
  * its layers (the outline, any solid box-shadow rings, and a border that
  * changed from `rest`) and what each one touches, so a dark outline inside a
  * light ring counts on any background. Null when there is none of these.
  */
-/** Whether this outline is the browser's own focus ring, not one the page styled. */
-const ownRing = (o: Measurement['outline']): boolean =>
-  o.style === 'auto' && (o.native === true || isBrowserRing(o.color))
-const isBrowserRing = (colour: string): boolean => colour.replace(/\s/g, '') === BROWSER_RING
-
 export function indicator(
   m: Measurement,
   rest?: Measurement,
@@ -115,10 +114,8 @@ export function indicator(
   const back = behind(m)
   const inside = fill(m)
   const layers: { colour: Rgba; next: Rgba[] }[] = []
-  const shown = (o: Measurement['outline']): boolean =>
-    o.width > 0 && o.style !== 'none' && o.style !== 'hidden' && parseColour(o.color).a > 0
   const addOutline = (o: Measurement['outline'], next: Rgba[]): void => {
-    if (!shown(o)) return
+    if (!outlineShown(o)) return
     layers.push({ colour: composite([parseColour(o.color)], back), next })
     // Chromium draws its default ring (`outline: auto` in its own dark
     // colour) with a white ring outside it, so it shows on any background.
@@ -198,7 +195,7 @@ export function edge(m: Measurement): number | null {
 
 /** Everything a person could see change, as one comparable string. */
 function look(m: Measurement): string {
-  const outline = outlineShown(m)
+  const outline = outlineShown(m.outline)
     ? `${String(m.outline.width)} ${m.outline.style} ${m.outline.color} ${String(m.outline.offset)}`
     : 'none'
   const border = m.border
@@ -265,7 +262,7 @@ const FAINT = 1.5
 /** Every shadow in a box-shadow value, as its colour: soft ones too. */
 function shadows(shadow: string): Rgba[] {
   if (shadow === 'none' || shadow.trim() === '') return []
-  return (shadow.match(/(rgba?\([^)]*\)|color\([^)]*\)|#[0-9a-f]{6,8})/gi) ?? []).map(parseColour)
+  return (shadow.match(new RegExp(COLOUR, 'gi')) ?? []).map(parseColour)
 }
 
 /**
@@ -310,7 +307,7 @@ function shift(a: Measurement, b: Measurement): number | null {
 
 // Position only: a hover that grows a border makes the control bigger
 // without moving it, while a node inserted before it moves it.
-const sameBox = (a: Measurement, b: Measurement): boolean =>
+export const sameBox = (a: Measurement, b: Measurement): boolean =>
   Math.abs(a.box.x - b.box.x) <= 1 && Math.abs(a.box.y - b.box.y) <= 1
 
 /**
@@ -320,7 +317,7 @@ const sameBox = (a: Measurement, b: Measurement): boolean =>
  */
 function withoutOverlaidOutline(rest: Measurement, m: Measurement): Measurement {
   const o = m.outline
-  if (!outlineShown(m) || o.offset >= 0 || o.width > -o.offset) return m
+  if (!outlineShown(o) || o.offset >= 0 || o.width > -o.offset) return m
   const sides = rest.border.filter(visibleSide)
   if (sides.length < 4 || sides.some((s) => s.width < -o.offset)) return m
   const back = behind(m)
@@ -336,13 +333,9 @@ function withoutOverlaidOutline(rest: Measurement, m: Measurement): Measurement 
  * Judges a control in `ctx.state`, given how it looked at rest. `inState` is
  * null when the control could not be found again by its stamp.
  */
-export function judge(rest: Measurement, inState: Measurement | null, ctx: Context): Fault[] {
-  const seen =
-    inState !== null && ctx.state === 'focus' ? withoutOverlaidOutline(rest, inState) : inState
-  return judgeSeen(rest, seen, ctx)
-}
-
-function judgeSeen(rest: Measurement, inState: Measurement | null, ctx: Context): Fault[] {
+export function judge(rest: Measurement, measured: Measurement | null, ctx: Context): Fault[] {
+  const inState =
+    measured !== null && ctx.state === 'focus' ? withoutOverlaidOutline(rest, measured) : measured
   const where = { theme: ctx.theme, state: ctx.state, selector: ctx.selector, label: ctx.label }
   const fault = (kind: Fault['kind'], detail: string, ratio?: number): Fault =>
     ratio === undefined ? { kind, ...where, detail } : { kind, ...where, detail, ratio }

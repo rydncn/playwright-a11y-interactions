@@ -3,7 +3,7 @@
  * and measuring them at rest and in each state.
  */
 import type { Page } from '@playwright/test'
-import { judge, type Context } from './judge.js'
+import { judge, sameBox, type Context } from './judge.js'
 import {
   STAMP,
   aimInPage,
@@ -51,10 +51,6 @@ const mark = (control: Found, faults: Fault[]): Fault[] => {
   return faults
 }
 
-/** Whether a control's layout box is somewhere else: the test `judge` applies to a hover. */
-const moved = (a: Measurement, b: Measurement): boolean =>
-  Math.abs(a.box.x - b.box.x) > 1 || Math.abs(a.box.y - b.box.y) > 1
-
 const centreOf = (m: Measurement): { x: number; y: number } => ({
   x: m.box.x + m.box.width / 2,
   y: m.box.y + m.box.height / 2,
@@ -87,6 +83,42 @@ export async function rest(page: Page, include: string): Promise<void> {
   })
 }
 
+/** What the judge needs to know about a control besides its measurements. */
+const about = (control: Found): Pick<Context, 'selector' | 'label' | 'field' | 'inactive'> => ({
+  selector: control.selector,
+  label: control.label,
+  field: control.field,
+  inactive: control.inactive,
+})
+
+type Aim = NonNullable<Awaited<ReturnType<typeof aimInPage>>>
+
+/**
+ * Brings the pointer near a control and measures it at rest, ready to hover
+ * or press it. `skip` when it is out of the pointer's reach on purpose
+ * (`pointer-events: none`) or off screen; a measurement of null, with the
+ * fault to report, when it cannot be found again.
+ */
+async function approach(
+  page: Page,
+  control: Found,
+  include: string,
+  where: Context,
+): Promise<'skip' | { before: null; faults: Fault[] } | { before: Measurement; aim: Aim }> {
+  if (!control.pointer) return 'skip'
+  const aim = await page.evaluate(aimInPage, { stamp: STAMP, value: control.stamp, include })
+  const lost = (): { before: null; faults: Fault[] } => ({
+    before: null,
+    faults: mark(control, judge(placeholder, null, where)),
+  })
+  if (aim === null) return lost()
+  if (!aim.onScreen) return 'skip'
+  await page.mouse.move(aim.away.x, aim.away.y)
+  await settle(page)
+  const before = await measure(page, control.stamp)
+  return before === null ? lost() : { before, aim }
+}
+
 /** Hovers each control in turn with the real pointer and judges it. */
 export async function checkHover(
   page: Page,
@@ -97,36 +129,20 @@ export async function checkHover(
   const faults: Fault[] = []
   let count = 0
   for (const control of found) {
-    const where = {
-      ...ctx,
-      state: 'hover' as const,
-      selector: control.selector,
-      label: control.label,
-      field: control.field,
-      inactive: control.inactive,
-    }
-    // Out of the pointer's reach on purpose (`pointer-events: none`).
-    if (!control.pointer) continue
-    const aim = await page.evaluate(aimInPage, { stamp: STAMP, value: control.stamp, include })
-    if (aim === null) {
-      count += 1
-      faults.push(...mark(control, judge(placeholder, null, where)))
-      continue
-    }
-    if (!aim.onScreen) continue
+    const where = { ...ctx, ...about(control), state: 'hover' as const }
+    const start = await approach(page, control, include, where)
+    if (start === 'skip') continue
     count += 1
-    await page.mouse.move(aim.away.x, aim.away.y)
-    await settle(page)
-    const before = await measure(page, control.stamp)
-    if (before === null) {
-      faults.push(...mark(control, judge(placeholder, null, where)))
+    if (start.before === null) {
+      faults.push(...start.faults)
       continue
     }
+    const { aim, before } = start
     await page.mouse.move(aim.centre.x, aim.centre.y)
     await settle(page)
     let after = await measure(page, control.stamp)
     let followed = false
-    if (after !== null && moved(before, after)) {
+    if (after !== null && !sameBox(before, after)) {
       // The hover moved it (a lift done with `top` or a margin). Follow it:
       // if it is under the pointer where it now sits and stays there, it is
       // the same control, hovered. If it has gone again, it is not compared.
@@ -141,7 +157,7 @@ export async function checkHover(
         const near =
           Math.abs(centreOf(after).x - centreOf(before).x) < after.box.width / 2 &&
           Math.abs(centreOf(after).y - centreOf(before).y) < after.box.height / 2
-        if (near && there !== null && there.hovered && !moved(after, there)) {
+        if (near && there !== null && there.hovered && sameBox(after, there)) {
           after = there
           followed = true
         }
@@ -171,30 +187,15 @@ export async function checkActive(
   const faults: Fault[] = []
   let count = 0
   for (const control of found) {
-    const where = {
-      ...ctx,
-      state: 'active' as const,
-      selector: control.selector,
-      label: control.label,
-      field: control.field,
-      inactive: control.inactive,
-    }
-    if (!control.pointer) continue
-    const aim = await page.evaluate(aimInPage, { stamp: STAMP, value: control.stamp, include })
-    if (aim === null) {
-      count += 1
-      faults.push(...mark(control, judge(placeholder, null, where)))
-      continue
-    }
-    if (!aim.onScreen) continue
+    const where = { ...ctx, ...about(control), state: 'active' as const }
+    const start = await approach(page, control, include, where)
+    if (start === 'skip') continue
     count += 1
-    await page.mouse.move(aim.away.x, aim.away.y)
-    await settle(page)
-    const before = await measure(page, control.stamp)
-    if (before === null) {
-      faults.push(...mark(control, judge(placeholder, null, where)))
+    if (start.before === null) {
+      faults.push(...start.faults)
       continue
     }
+    const { aim, before } = start
     await page.mouse.move(aim.centre.x, aim.centre.y)
     await page.evaluate(swallowClicksInPage, true)
     try {
