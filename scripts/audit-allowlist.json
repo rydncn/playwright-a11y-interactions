@@ -8,5 +8,10 @@
     "id": "GHSA-m6qr-m48x-3xhh",
     "reason": "cross-spawn via eslint, a dev dependency only; the flaw is argument injection on Windows, and nothing here passes untrusted arguments to it. Fixed in 7.1.0, which is younger than .npmrc's 7-day min-release-age (published 28 November); update the lockfile once it is old enough, then remove this entry.",
     "expires": "2026-12-09"
+  },
+  {
+    "id": "GHSA-w3gc-668g-rf8f",
+    "reason": "cross-spawn via eslint, a dev dependency only; the flaw is command injection on Windows when the command is not a plain program name, and nothing here spawns commands from input. Fixed in 7.1.2, which is younger than .npmrc's 7-day min-release-age (published 29 November); update the lockfile once it is old enough, then remove this entry.",
+    "expires": "2026-12-09"
   }
 ]
