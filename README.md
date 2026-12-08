@@ -13,6 +13,10 @@ It is not a full accessibility checker and passing it does not make a page confo
 
 > **Status: 0.1, the first release.** Its acceptance tests (one or more for every behaviour described here) run in Chromium, Firefox and WebKit, but it has been run on only a handful of real sites, so expect rough edges and please report them.
 
+![A blue "Save changes" button at 6.70:1, the same button on hover at 1.80:1, and the gate's report: in hover the label is 1.80:1 (#ffffff on #93c5fd); it needs 4.5:1.](docs/images/hover-fault.png)
+
+_The example from "Start in five minutes", run in Chromium. At rest the label is 6.70:1, well above the 4.5:1 it needs; it fails only when the pointer is over it._
+
 ## Why it exists
 
 The widely used checkers (axe, Lighthouse, Pa11y, WAVE) test a page as it loads. A hover or focus style can lose its contrast while every one of those checks stays green.
@@ -111,19 +115,18 @@ The test fails on the two faults. The advice is printed with them but never fail
 
 Each fault has a `kind`, the `theme` and `state` it was found in, a `selector` and `label` for the control, a `detail` sentence, and a `ratio` for the contrast kinds.
 
-| Kind                | Meaning                                                                                                                                                                                                                                                                                   |
-| ------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `text-contrast`     | In this state the label is below 4.5:1, or 3:1 for large text, and it was not that low at rest (WCAG 1.4.3).                                                                                                                                                                              |
-| `edge-contrast`     | The control's border or fill stood out at 3:1 at rest and no longer does. A fault for a control with no visible label (an icon button) and for form fields, where the edge is what identifies it (1.4.11). Advice where a readable label still does.                                      |
-| `focus-contrast`    | No part of the focus indicator (outline, solid ring, or a border that changed) reaches 3:1 against what it touches (1.4.11). Advice when the indicator is the browser's own unstyled ring, which 1.4.11 exempts, or when focus is shown only by a change of colour between 1.5:1 and 3:1. |
-| `focus-obscured`    | When it takes focus, tabbing forwards or backwards, the control is entirely hidden behind something else, such as a fixed header or banner (2.4.11).                                                                                                                                      |
-| `no-change`         | In focus, nothing a person could see changes, or the only change is a shift of colour below 1.5:1 (2.4.7). In hover only under the house rule `hoverChange`, and then not for form fields or the current item (`aria-current`).                                                           |
-| `not-checked`       | The gate could not measure the control, and says why: something covers it, Tab never reached it, or it is painted in a way neither styles nor pixels can be trusted to read (a `filter`, text cut out of a gradient).                                                                     |
-| `not-same-element`  | The control was replaced when the state was entered, or moved out from under the pointer and did not stay put when followed, so it was not compared with itself.                                                                                                                          |
-| `too-few`           | Fewer controls were checked than `minimum`.                                                                                                                                                                                                                                               |
-| `repaint`           | House rule `noRepaint`: hover changed the fill or border colour.                                                                                                                                                                                                                          |
-| `no-change` (hover) | House rule `hoverChange`: hover changed nothing visible.                                                                                                                                                                                                                                  |
-| `no-underline`      | House rule `hoverUnderline`: hover showed no underline.                                                                                                                                                                                                                                   |
+| Kind               | Meaning                                                                                                                                                                                                                                                                                   |
+| ------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `text-contrast`    | In this state the label is below 4.5:1, or 3:1 for large text, and it was not that low at rest (WCAG 1.4.3).                                                                                                                                                                              |
+| `edge-contrast`    | The control's border or fill stood out at 3:1 at rest and no longer does. A fault for a control with no visible label (an icon button) and for form fields, where the edge is what identifies it (1.4.11). Advice where a readable label still does.                                      |
+| `focus-contrast`   | No part of the focus indicator (outline, solid ring, or a border that changed) reaches 3:1 against what it touches (1.4.11). Advice when the indicator is the browser's own unstyled ring, which 1.4.11 exempts, or when focus is shown only by a change of colour between 1.5:1 and 3:1. |
+| `focus-obscured`   | When it takes focus, tabbing forwards or backwards, the control is entirely hidden behind something else, such as a fixed header or banner (2.4.11).                                                                                                                                      |
+| `no-change`        | In focus, nothing a person could see changes, or the only change is a shift of colour below 1.5:1 (2.4.7). In hover only under the house rule `hoverChange`, and then not for form fields or the current item (`aria-current`).                                                           |
+| `not-checked`      | The gate could not measure the control, and says why: something covers it, Tab never reached it, or it is painted in a way neither styles nor pixels can be trusted to read (a `filter`, text cut out of a gradient).                                                                     |
+| `not-same-element` | The control was replaced when the state was entered, or moved out from under the pointer and did not stay put when followed, so it was not compared with itself.                                                                                                                          |
+| `too-few`          | Fewer controls were checked than `minimum`.                                                                                                                                                                                                                                               |
+| `repaint`          | House rule `noRepaint`: hover changed the fill or border colour.                                                                                                                                                                                                                          |
+| `no-underline`     | House rule `hoverUnderline`: hover showed no underline.                                                                                                                                                                                                                                   |
 
 The gate never passes what it could not measure. If you are content to leave some `not-checked` controls to a person, filter that kind out of your assertion; don't loosen anything else.
 
@@ -244,35 +247,17 @@ While a modal dialog is open (`<dialog>` shown with `showModal()`, or an element
 
 ## How it works
 
-- **Real states.** Hover moves the real pointer over each control, and focus presses Tab through the page and then Shift+Tab back up it, so `:hover`, `:focus-visible` and any script that reacts to them behave as they do for a person. Nothing forces a pseudo-class.
-- **Itself, before and after.** Each control is marked, measured at rest, put into the state and measured again. If it was replaced or moved, the gate says so rather than comparing two different elements.
-- **What is painted.** Semi-transparent colours are composited down to the first opaque background, through slots and shadow hosts. Every run of text in a control is judged in the colour and on the fill of the element that holds it, and the worst is reported. Colours written in `oklch()`, `display-p3` and the like are converted to sRGB by the browser first.
-- **Pixels where styles can't tell.** Over a photograph, a gradient, a blend or a faded ancestor, or when what is painted behind the text is not one of its ancestors (a fill drawn by a pseudo-element or a child, a layer laid behind it, an `<img>`), the gate hides the label for a moment, captures what is behind it and reports the label's contrast at its worst. Edge and focus figures there are measured against the typical colour around the control.
-- **The whole focus indicator.** An outline, solid `box-shadow` rings and a border that changes are judged together, so a dark outline inside a light ring passes on any background. A tick box hidden behind a styled label is judged by what its label shows.
-- **Settled.** It waits for transitions and animations to finish before measuring.
+Hover moves the real pointer and focus presses Tab, so `:hover`, `:focus-visible` and any script behave as they do for a person. Each control is measured at rest and in the state, and compared only with itself; over a photograph or gradient the figures come from pixels. The details are in [how it works](docs/how-it-works.md).
 
 ## What it does not do
 
-- It does not check a page for WCAG conformance. It tests four success criteria (1.4.3, 1.4.11, 2.4.7, 2.4.11), in states only, and by machine. A pass means none of the faults it knows how to find were found.
-- It does not judge the contrast of icons or other graphics inside a control, in any state. The A11y State Contrast Checker extension does.
-- Its edge check compares a control with itself: it reports an edge that stood out at rest and no longer does. A control whose edge never stood out is not reported; whether it needs one is a judgement for a person.
-- "Entirely hidden" is tested at nine points across the control. A control with any of those in view passes, as WCAG 2.4.11 allows; 2.4.12 (AAA), which allows no overlap at all, is not checked.
-- It checks one viewport size, whichever your test sets. Sticky content often hides more on a small screen, so run it at the sizes you support.
-- Forced colours are checked in Chromium and Firefox. WebKit has no forced colours mode, so there the `forced-colors` theme is reported as `not-checked`.
-- A browser's own default focus ring is judged by the colours its Linux build paints. Safari on a Mac may paint a different blue.
-- Over a photograph or gradient its figures come from pixels: the label's is the worst it gets, and the edge and focus figures are against the typical colour nearby, so treat those two as close rather than exact.
-- A label that is already below contrast at rest, and no worse in a state, is not reported: that is a rest-state checker's finding.
-- "Too faint to see" is a floor of this tool's own (1.5:1 between rest and focus), because WCAG 2.4.7 gives no figure. It is applied only when focus shows no outline or ring and the whole change is one of fill, text colour, border colour or shadow; any other change, however slight (a nudge of half a pixel, say), still counts as visible.
-- It does not judge the size or thickness of a focus indicator (WCAG 2.4.13, AAA).
-- It does not click anything or open anything. Hidden panels are checked only if your test opens them.
-- It does not look inside iframes or closed shadow roots.
-- In a radio group it checks focus on the one button Tab stops on. A control with a negative `tabindex` (the other tabs in a set that moves focus with the arrow keys) is left out of the focus pass, so its focus style is not checked; one with `pointer-events: none` is left out of hover.
-- A control that is visually hidden and shows its focus on something else (a hidden button with a visible stand-in beside it, a hidden tick box with a styled label) is not judged for focus when that neighbour, its label or its parent changes; what the stand-in shows is not measured. One that takes focus and changes nothing near it is `no-change`.
-- A control marked `aria-disabled="true"` is not judged for contrast, because WCAG excepts inactive controls. If it still takes focus, it must still show it.
-- It reports as `not-checked`, and does not measure, a control with a `filter` on it, on its text or around it (other than a drop shadow). That includes the common `filter: brightness(1.1)` on hover: set those aside with `allow` if you are content to check them by eye. The same goes for text cut out of a gradient with `background-clip: text`, and SVG text over a picture.
-- A colour outside sRGB (a vivid `display-p3` one) is measured as the nearest sRGB colour.
-- It notices a fill drawn behind text by a pseudo-element only when that pseudo-element is positioned (`absolute` or `fixed`) and more than a few pixels thick, which is how they are drawn in practice.
-- Hover on a tick box that is clipped away behind its label is not checked.
+- It does not check a page for WCAG conformance. It tests four success criteria (1.4.3, 1.4.11, 2.4.7, 2.4.11), in states only, and by machine.
+- It does not judge icons or other graphics inside a control, in any state.
+- It checks one viewport size, whichever your test sets, so run it at the sizes you support.
+- It does not click or open anything, and does not look inside iframes or closed shadow roots. Hidden panels are checked only if your test opens them.
+- What it cannot measure (a `filter`, text cut out of a gradient) is reported as `not-checked`, never passed.
+
+The full list, with the reason for each, is in [what it does not do](docs/limits.md).
 
 ## Developing
 
@@ -287,6 +272,10 @@ npm run lint && npm run typecheck
 ```
 
 Each acceptance criterion in the design has a fixture page in `test/fixtures/` and a test in `test/acceptance/` that names it (`AC5: …`). Decisions, and the options turned down, are in [`docs/decisions/`](docs/decisions).
+
+## How it was built
+
+Written with [Claude Code](https://claude.com/claude-code), working under the rules in [`CLAUDE.md`](CLAUDE.md) and the checks in `.claude/` and CI. The design decisions, and the runs against real sites, are the maintainer's.
 
 ## Licence
 
