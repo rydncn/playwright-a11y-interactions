@@ -1,0 +1,4 @@
+# Every text file is checked out with LF line endings on every system, so
+# Prettier (which expects LF) passes on Windows as it does in CI.
+* text=auto eol=lf
+*.png binary
