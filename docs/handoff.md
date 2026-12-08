@@ -4,5 +4,13 @@
 
 Next:
 
-- Lift the two `cross-spawn` entries in `scripts/audit-allowlist.json` by updating the lockfile once cross-spawn 7.1 is a week old (from 5 December); they expire on 9 December.
 - Under discussion, not planned: an opt-in pass that presses each control that declares a state (`aria-expanded`, `aria-pressed`) and checks that what a screen reader is told matches what is shown. It would need an ADR, since the gate does not click anything today.
+
+## Releasing
+
+1. Raise `version` in `package.json` (and the lockfile) in a pull request and merge it.
+2. Publish a GitHub release whose tag is that version with a `v` in front, such as `v0.1.1`.
+3. `.github/workflows/publish.yml` checks the tag, runs the unit tests, builds and runs `npm stage publish` through trusted publishing. Nothing is installable yet.
+4. A maintainer approves the staged version on npmjs.com (Staged Packages) or with `npm stage approve <id>`, with two-factor authentication.
+
+The trusted publisher on npm names this repository and `publish.yml`, with "Allow npm publish" unticked, so the workflow can only stage.
