@@ -1,0 +1,42 @@
+name: Session links
+
+# This repository is public. A pull request's commits, title and description
+# must carry no link to a Claude Code session or project thread (CLAUDE.md,
+# Rules). Runs again when the description is edited, so a fix to the text
+# clears it without a new push.
+
+on:
+  pull_request:
+    types: [opened, edited, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: session-links-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  session-links:
+    name: Session links
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 0 # reads the message of every commit the pull request adds
+
+      # The title and description are passed through the environment, never
+      # written into the script, so their text can't run as shell.
+      - name: No session links in the commits or the pull request
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+          PR_BODY: ${{ github.event.pull_request.body }}
+          RANGE: ${{ github.event.pull_request.base.sha }}..${{ github.event.pull_request.head.sha }}
+        run: node scripts/check-session-links.mjs "$RANGE"
