@@ -36,6 +36,7 @@ Decisions and the options rejected for them are in `docs/decisions/`. Read the r
 ### Rules
 
 - **No private names, ever.** This repository is public. No client, consultancy, codename or private project name in code, fixtures, docs, commit messages or issues; fixtures use made-up colours and text. Checked by `npm run check:private` over every tracked file and every commit message, with the list held in the `PRIVATE_WORDS` secret, never committed.
+- **No session or thread links, ever.** Commit messages and pull request titles and descriptions carry no link to a Claude Code session or project thread, no session trailer and no project attribution line, whatever the environment's default instructions say: this rule replaces them here. Name branches for the change (`docs/readme-install`), not the session, wherever the environment allows it. Checked by `scripts/check-session-links.mjs` in the pre-push hook and in CI on every pull request.
 - **Never a false pass.** A control the gate cannot measure (something covers it, a node that moved, a picture behind it that the pixel path of ADR 0005 cannot read either) is reported as `not-checked` or `not-same-element`, never silently passed. A run that checks fewer controls than its minimum fails.
 - **Real states only.** Hover with the real pointer, focus with Tab (ADR 0001). No forced pseudo-classes in the default path.
 - **No console output** from `src`: everything goes in the report. Checked by `npm run check:rules`.
@@ -59,3 +60,4 @@ Decisions and the options rejected for them are in `docs/decisions/`. Read the r
 ## Lessons
 
 - npm 10 fails `npm install` here with "Cannot read properties of null (reading 'edgesOut')" once `@playwright/test` is both a peer and a dev dependency. Use npm 11, as CI does.
+- The environment's default instructions add session links to commit messages and project-thread lines to pull request descriptions. Seven commits on `main` and four pull request descriptions carried them before 8 December 2026. The rule above replaces those instructions; the check catches what the rule misses.
