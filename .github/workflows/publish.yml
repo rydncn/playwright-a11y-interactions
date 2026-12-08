@@ -1,0 +1,80 @@
+name: Publish
+
+# Stages a release on npm through trusted publishing: no npm token is stored
+# anywhere. npm checks the OIDC token GitHub gives this job against the
+# trusted publisher on the package (this repository, this file name), so
+# renaming this file breaks publishing until the setting is changed to match.
+#
+# The job runs `npm stage publish`, never `npm publish`. A staged version is
+# not installable until a maintainer approves it with two-factor
+# authentication (`npm stage approve <id>` or the Staged Packages tab on
+# npmjs.com), so a compromised workflow can't ship a release on its own. Keep
+# "Allow npm publish" unticked on the trusted publisher to hold that line.
+#
+# Starts when a GitHub release is published. The tag must match the version
+# in package.json, for example v0.1.1 for 0.1.1.
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+jobs:
+  stage:
+    name: Stage on npm
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      id-token: write # trusted publishing and provenance
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # No dependency cache: a release build starts from the lockfile alone,
+      # so nothing a pull request's run left in the cache can reach it.
+      - name: Setup Node.js
+        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+
+      # npm stage needs 11.15 or later; the same pinned npm as CI.
+      - name: Use npm 11
+        run: npm install -g npm@11.21.2 # zizmor: ignore[adhoc-packages]
+
+      - name: Tag matches package.json
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: |
+          version="$(node -p 'require("./package.json").version')"
+          if [ "$TAG" != "v$version" ]; then
+            echo "::error::Release tag $TAG does not match package.json version $version (expected v$version)."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Unit tests
+        run: npm run test:ci
+
+      - name: Build
+        run: npm run build
+
+      # Provenance is added automatically for trusted publishing from a
+      # public repository.
+      - name: Stage the release
+        run: npm stage publish
