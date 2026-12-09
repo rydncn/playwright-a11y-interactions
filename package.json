@@ -1,6 +1,6 @@
 {
   "name": "playwright-a11y-interactions",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Hovers, tabs to and presses every control in a Playwright test, in each theme, and fails when a state breaks WCAG contrast, focus visibility or focus-not-obscured.",
   "license": "MIT",
   "author": "Ryan Duncan",
