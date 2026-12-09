@@ -6,7 +6,7 @@ What changed for people who use the library. Dates are when a version was publis
 
 Nothing that changes what the library does.
 
-- A shorter README on npm, with a picture of a catch. The repository also has a new page on the accessibility of the library and its docs.
+- A shorter README on npm, with a picture of a catch. The repository also has an `ACCESSIBILITY.md` that sets out what the library promises.
 - Published through npm trusted publishing, so the package carries a provenance statement linking it to the commit and workflow that built it.
 
 ## 0.1.0, 4 December 2026
