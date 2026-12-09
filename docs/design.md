@@ -1,14 +1,16 @@
 # playwright-a11y-interactions design
 
-**Status:** accepted for 0.1 · **Date:** 2026-11-26, last changed 2026-12-04 · **Templates:** ai-playbook at `b9bbf3d`
+**Status:** accepted for 0.1; the text spacing state for 0.2 is proposed · **Date:** 2026-11-26, last changed 2026-12-09 · **Templates:** ai-playbook at `b9bbf3d`
 
 ## Goal
 
-The widely used accessibility checkers, such as axe, test a page at rest, so a hover or focus style can lose its contrast while every gate stays green. A few newer tools do test states (see the README's comparison). playwright-a11y-interactions is a library for Playwright tests that puts every control on a page into hover and focus, in every theme the site has, and fails when a state breaks WCAG 1.4.3, 1.4.11, 2.4.7 or 2.4.11, or a house rule the project has opted into. What WCAG does not fail it reports as advice or not at all (ADR 0007).
+The widely used accessibility checkers, such as axe, test a page at rest, so a hover or focus style can lose its contrast while every gate stays green. A few newer tools do test states (see the README's comparison). playwright-a11y-interactions is a library for Playwright tests that puts every control on a page into hover and focus, in every theme the site has, and fails when a state breaks WCAG 1.4.3, 1.4.11, 2.4.7 or 2.4.11, or a house rule the project has opted into. From 0.2 it can also put the page into the state a reader sets with their own text spacing, and fail when that loses text (1.4.12, ADR 0008). What WCAG does not fail it reports as advice or not at all (ADR 0007).
 
 It is for frontend teams who already run Playwright, and for anyone whose design system lets an agent or a person restyle states without a second look.
 
 Out of scope for version 0.1: a command-line runner, disabled states, and any judgement of whether a control needs a visible boundary at all.
+
+Out of scope for version 0.2: target size (axe's `target-size` rule covers 2.5.8 at rest), line length (1.4.8 is AAA), reflow (1.4.10) and text resize (1.4.4). Each is a candidate for a later version with its own ADR.
 
 ## Where it came from
 
@@ -16,15 +18,16 @@ An agent restyled a secondary button's hover state to shift its fill. On a white
 
 ## Decisions
 
-| Decision                                                       | ADR                                                                                |
-| -------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
-| Enter states with a real pointer and keyboard                  | [0001](decisions/0001-real-pointer-and-keyboard-not-forced-pseudo-classes.md)      |
-| A library for Playwright tests first, a command line later     | [0002](decisions/0002-a-playwright-library-first.md)                               |
-| Acceptance tests drive real Chromium against fixture pages     | [0003](decisions/0003-acceptance-tests-run-real-chromium-against-fixture-pages.md) |
-| Colours from computed styles, composited up the tree           | [0004](decisions/0004-colours-from-computed-styles-composited.md)                  |
-| Pixels where styles cannot tell                                | [0005](decisions/0005-pixels-where-styles-cannot-tell.md)                          |
-| Three engines, and what each one paints                        | [0006](decisions/0006-three-engines-and-what-each-paints.md)                       |
-| Faults are what WCAG fails; the rest is advice or a house rule | [0007](decisions/0007-faults-are-what-wcag-fails.md)                               |
+| Decision                                                            | ADR                                                                                |
+| ------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
+| Enter states with a real pointer and keyboard                       | [0001](decisions/0001-real-pointer-and-keyboard-not-forced-pseudo-classes.md)      |
+| A library for Playwright tests first, a command line later          | [0002](decisions/0002-a-playwright-library-first.md)                               |
+| Acceptance tests drive real Chromium against fixture pages          | [0003](decisions/0003-acceptance-tests-run-real-chromium-against-fixture-pages.md) |
+| Colours from computed styles, composited up the tree                | [0004](decisions/0004-colours-from-computed-styles-composited.md)                  |
+| Pixels where styles cannot tell                                     | [0005](decisions/0005-pixels-where-styles-cannot-tell.md)                          |
+| Three engines, and what each one paints                             | [0006](decisions/0006-three-engines-and-what-each-paints.md)                       |
+| Faults are what WCAG fails; the rest is advice or a house rule      | [0007](decisions/0007-faults-are-what-wcag-fails.md)                               |
+| Text spacing is a state, judged against the page at rest (proposed) | [0008](decisions/0008-text-spacing-is-a-state-judged-against-itself.md)            |
 
 ## Shape
 
@@ -48,7 +51,7 @@ import { assertStates, checkStates, formatReport, type Report } from 'playwright
 
 const report: Report = await checkStates(page, {
   themes: ['light', 'dark'], // or 'forced-colors', or { name, apply: (page) => Promise<void> }
-  states: ['hover', 'focus'], // the default; 'active' (pressed) is opt-in
+  states: ['hover', 'focus'], // the default; 'active' (pressed) and, from 0.2, 'text-spacing' are opt-in
   minimum: 1, // fail if fewer controls than this were checked
   include: 'a[href], button, …', // the default list in AC1; override to narrow
   rules: { hoverChange: false, noRepaint: false, hoverUnderline: false }, // house rules, off by default
@@ -61,9 +64,11 @@ formatReport(report) // the report as text
 await assertStates(page, options) // checkStates, throwing the formatted report if any fault remains
 ```
 
-`Report` is `{ url, checked: { theme, state, count }[], faults: Fault[], groups: Group[], advice: Fault[], allowed: Fault[], unused: Allowance[], dismissed: Dismissed[] }`. A `Fault` is `{ kind, theme, state, selector, label, detail, ratio?, advice? }` (`advice: true` only on entries of `Report.advice`), where `kind` is one of `text-contrast`, `edge-contrast`, `focus-contrast`, `focus-obscured`, `no-change`, `not-same-element`, `repaint`, `no-underline`, `too-few`, `not-checked`. A `Group` is `{ kind, theme, state, selector, count, example }`. An `Allowance` is `{ kind, selector, theme?, state?, reason }`. A `Dismissed` is `{ notice, clicked }`, where `clicked` is the label of the button pressed or `null`.
+`Report` is `{ url, checked: { theme, state, count }[], faults: Fault[], groups: Group[], advice: Fault[], allowed: Fault[], unused: Allowance[], dismissed: Dismissed[] }`. A `Fault` is `{ kind, theme, state, selector, label, detail, ratio?, advice? }` (`advice: true` only on entries of `Report.advice`), where `kind` is one of `text-contrast`, `edge-contrast`, `focus-contrast`, `focus-obscured`, `no-change`, `not-same-element`, `repaint`, `no-underline`, `too-few`, `not-checked`, and from 0.2 `text-clipped`, `text-overlap` and `text-truncated` (always advice). A `Group` is `{ kind, theme, state, selector, count, example }`. An `Allowance` is `{ kind, selector, theme?, state?, reason }`. A `Dismissed` is `{ notice, clicked }`, where `clicked` is the label of the button pressed or `null`.
 
 Added on 2026-12-03 with the maintainer's approval in conversation: the `active` state, the `forced-colors` theme, the `focus-obscured` kind, `allow` with `Report.allowed` and `Report.unused`, `formatReport` and `assertStates`. Added the same day at the maintainer's request: `dismiss` with `Report.dismissed`. Changed the same day after a critical review against other tools, at the maintainer's request to make it stand up to an expert: `Report.advice`, `Fault.advice` and `rules.hoverChange` (ADR 0007). Changed the same day after an independent review, with the maintainer's decision on each in conversation: `Allowance.selector` is a CSS selector matched against the control (AC70), `text-contrast` is reported only when a state makes a label worse than it was at rest (AC68), and a focus change too faint to see is `no-change` (AC69).
+
+Proposed on 2026-12-09 for 0.2, awaiting the maintainer's approval: `State` gains `'text-spacing'` and `FaultKind` gains `text-clipped`, `text-overlap` and `text-truncated` (ADR 0008). For that state, `Report.checked` counts the runs of text measured, and a fault's `selector` and `label` name the element that holds the run. No option is added: the state is turned on by naming it in `states`, and the viewport is the caller's, as for every other state.
 
 ## Lifecycles
 
@@ -76,6 +81,18 @@ Each control, in each theme and state, moves through these stages once. Anything
 | in state | re-find by stamp; same node, same box   | measured                    |
 | in state | stamp gone, node replaced, or box moved | refused: `not-same-element` |
 | measured | judge, then leave the state             | done                        |
+
+In the text spacing state (0.2, ADR 0008) the subject is a run of text, not a control, and the page enters the state once per theme for all of them:
+
+| From     | Action                                                    | To                          |
+| -------- | --------------------------------------------------------- | --------------------------- |
+| found    | stamp, measure line boxes, clipping ancestors and touches | at rest                     |
+| at rest  | adopt the spacing sheets, wait for fonts and two frames   | spaced                      |
+| spaced   | read back the computed spacing; it did not change         | refused: `not-checked`      |
+| spaced   | re-find by stamp; same node                               | measured                    |
+| spaced   | stamp gone or node replaced                               | refused: `not-same-element` |
+| measured | judge against its own measurements at rest                | judged                      |
+| judged   | remove the sheets and stamps                              | done                        |
 
 ## Acceptance criteria
 
@@ -559,6 +576,80 @@ AC68 to AC70 are the three issues from that review that changed what counts as a
 - **Given** on a `#a0a0a0` page, a button whose focus is a 2px `#555555` outline over a 4px white ring, and a twin with the outline alone
 - **When** the gate runs for focus
 - **Then** it passes the first, because the outline and the ring are 7.46:1 against each other though each is under 3:1 against the page, and reports `focus-contrast` at 2.86:1 for the second
+
+AC74 to AC85 are the text spacing state proposed for 0.2 (ADR 0008). Each fixture fits its text exactly at rest, so anything lost is the spacing's doing. They are not built until the maintainer approves the API change.
+
+### AC74. Text that the spacing pushes out of a clipping box fails
+
+- **Given** a box sized to its two lines of text with `overflow: hidden`, a button sized to its label with `overflow: hidden`, and a box with `overflow: clip`
+- **When** the gate runs for `text-spacing`
+- **Then** it reports `text-clipped` for each, saying how far the text now runs past the box
+
+### AC75. Clipping across fails as clipping down does
+
+- **Given** a label with `white-space: nowrap` and `overflow-x: hidden` that fits its text at rest
+- **When** the gate runs for `text-spacing`
+- **Then** it reports `text-clipped` across, not nothing
+
+### AC76. A box that scrolls is not a clip
+
+- **Given** a box of fixed height with `overflow: auto` whose text grows past it
+- **When** the gate runs for `text-spacing`
+- **Then** it reports nothing: the text can still be reached
+
+### AC77. Text that spills over its neighbour fails
+
+- **Given** a box sized to its text with `overflow: visible`, followed by another paragraph, so the spaced text runs over it
+- **When** the gate runs for `text-spacing`
+- **Then** it reports `text-overlap` for the first run, naming the run it now covers
+
+### AC78. Overlap or clipping that was there at rest is not the spacing's
+
+- **Given** a badge positioned over a card title at rest, a line-clamped teaser already clamped at rest, and a one-pixel visually hidden skip link
+- **When** the gate runs for `text-spacing`
+- **Then** it reports nothing for any of them: each was clipped or overlapping before the spacing, which is a rest-state checker's finding
+
+### AC79. A fixed or sticky header that text scrolls under is not overlap
+
+- **Given** a page with a sticky header and a paragraph that, once spaced, sits under it at the scroll position measured
+- **When** the gate runs for `text-spacing`
+- **Then** it reports nothing
+
+### AC80. A longer ellipsis is advice, not a fault
+
+- **Given** a one-line link with `text-overflow: ellipsis` that shows all its words at rest and hides some once spaced
+- **When** the gate runs for `text-spacing`
+- **Then** `Report.advice` has `text-truncated` for it, saying a person should check the page offers a way to read the rest, and `faults` is empty
+
+### AC81. Text inside an open shadow root is spaced and judged
+
+- **Given** a custom element whose open shadow root holds a box sized to its text with `overflow: hidden`
+- **When** the gate runs for `text-spacing`
+- **Then** it reports `text-clipped` for the run inside the shadow root
+
+### AC82. Spacing that does not take effect is never passed
+
+- **Given** a box whose text sets `letter-spacing`, `word-spacing` and `line-height` inline with `!important`
+- **When** the gate runs for `text-spacing`
+- **Then** it reports `not-checked` for that run, naming the properties that did not change, and judges the rest of the page
+
+### AC83. A strict style policy does not stop the check
+
+- **Given** a page served with `Content-Security-Policy: style-src 'self'` and a box sized to its text with `overflow: hidden`
+- **When** the gate runs for `text-spacing`
+- **Then** it reports `text-clipped`, or, in an engine that refuses the sheet, `not-checked` for the theme with the reason; never a pass
+
+### AC84. Themes, counts and allowances work for the new state
+
+- **Given** a page whose dark theme only uses a fixed-height card
+- **When** the gate runs with `themes: ['light', 'dark']` and `states: ['text-spacing']`
+- **Then** it reports `text-clipped` in `dark` only, `checked` counts the runs measured in each theme, an allowance for that kind and selector sets it aside, and a page with no text fails `too-few`
+
+### AC85. A fluid page passes, and is left as it was found
+
+- **Given** a page of paragraphs, a list, buttons and a form laid out without fixed heights
+- **When** the gate runs for `text-spacing` in Chromium, Firefox and WebKit
+- **Then** `faults` and `advice` are empty, and afterwards no adopted sheet, stamp or changed style is left on the page
 
 ### AC15. The README is enough to start
 
