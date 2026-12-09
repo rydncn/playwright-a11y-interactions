@@ -2,9 +2,12 @@
 
 What changed for people who use the library. Dates are when a version was published.
 
-## Unreleased
+## 0.1.1, 9 December 2026
 
-Nothing that changes what the library does. Releases are now staged through npm trusted publishing, so the next version will carry provenance.
+Nothing that changes what the library does.
+
+- A shorter README on npm, with a picture of a catch. The repository also has a new page on the accessibility of the library and its docs.
+- Published through npm trusted publishing, so the package carries a provenance statement linking it to the commit and workflow that built it.
 
 ## 0.1.0, 4 December 2026
 
